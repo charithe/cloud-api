@@ -91,6 +91,36 @@ const (
 	// CerbosHubProvisioningServiceDeleteStoreProcedure is the fully-qualified name of the
 	// CerbosHubProvisioningService's DeleteStore RPC.
 	CerbosHubProvisioningServiceDeleteStoreProcedure = "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/DeleteStore"
+	// CerbosHubProvisioningServiceListEventDestinationsProcedure is the fully-qualified name of the
+	// CerbosHubProvisioningService's ListEventDestinations RPC.
+	CerbosHubProvisioningServiceListEventDestinationsProcedure = "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/ListEventDestinations"
+	// CerbosHubProvisioningServiceCreateEventDestinationProcedure is the fully-qualified name of the
+	// CerbosHubProvisioningService's CreateEventDestination RPC.
+	CerbosHubProvisioningServiceCreateEventDestinationProcedure = "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/CreateEventDestination"
+	// CerbosHubProvisioningServiceReadEventDestinationProcedure is the fully-qualified name of the
+	// CerbosHubProvisioningService's ReadEventDestination RPC.
+	CerbosHubProvisioningServiceReadEventDestinationProcedure = "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/ReadEventDestination"
+	// CerbosHubProvisioningServiceUpdateEventDestinationProcedure is the fully-qualified name of the
+	// CerbosHubProvisioningService's UpdateEventDestination RPC.
+	CerbosHubProvisioningServiceUpdateEventDestinationProcedure = "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/UpdateEventDestination"
+	// CerbosHubProvisioningServiceDeleteEventDestinationProcedure is the fully-qualified name of the
+	// CerbosHubProvisioningService's DeleteEventDestination RPC.
+	CerbosHubProvisioningServiceDeleteEventDestinationProcedure = "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/DeleteEventDestination"
+	// CerbosHubProvisioningServiceListEventSubscriptionsProcedure is the fully-qualified name of the
+	// CerbosHubProvisioningService's ListEventSubscriptions RPC.
+	CerbosHubProvisioningServiceListEventSubscriptionsProcedure = "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/ListEventSubscriptions"
+	// CerbosHubProvisioningServiceCreateEventSubscriptionProcedure is the fully-qualified name of the
+	// CerbosHubProvisioningService's CreateEventSubscription RPC.
+	CerbosHubProvisioningServiceCreateEventSubscriptionProcedure = "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/CreateEventSubscription"
+	// CerbosHubProvisioningServiceReadEventSubscriptionProcedure is the fully-qualified name of the
+	// CerbosHubProvisioningService's ReadEventSubscription RPC.
+	CerbosHubProvisioningServiceReadEventSubscriptionProcedure = "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/ReadEventSubscription"
+	// CerbosHubProvisioningServiceUpdateEventSubscriptionProcedure is the fully-qualified name of the
+	// CerbosHubProvisioningService's UpdateEventSubscription RPC.
+	CerbosHubProvisioningServiceUpdateEventSubscriptionProcedure = "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/UpdateEventSubscription"
+	// CerbosHubProvisioningServiceDeleteEventSubscriptionProcedure is the fully-qualified name of the
+	// CerbosHubProvisioningService's DeleteEventSubscription RPC.
+	CerbosHubProvisioningServiceDeleteEventSubscriptionProcedure = "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/DeleteEventSubscription"
 )
 
 // CerbosHubProvisioningServiceClient is a client for the
@@ -114,6 +144,16 @@ type CerbosHubProvisioningServiceClient interface {
 	ReadStore(context.Context, *connect.Request[v1.ReadStoreRequest]) (*connect.Response[v1.ReadStoreResponse], error)
 	UpdateStore(context.Context, *connect.Request[v1.UpdateStoreRequest]) (*connect.Response[v1.UpdateStoreResponse], error)
 	DeleteStore(context.Context, *connect.Request[v1.DeleteStoreRequest]) (*connect.Response[v1.DeleteStoreResponse], error)
+	ListEventDestinations(context.Context, *connect.Request[v1.ListEventDestinationsRequest]) (*connect.Response[v1.ListEventDestinationsResponse], error)
+	CreateEventDestination(context.Context, *connect.Request[v1.CreateEventDestinationRequest]) (*connect.Response[v1.CreateEventDestinationResponse], error)
+	ReadEventDestination(context.Context, *connect.Request[v1.ReadEventDestinationRequest]) (*connect.Response[v1.ReadEventDestinationResponse], error)
+	UpdateEventDestination(context.Context, *connect.Request[v1.UpdateEventDestinationRequest]) (*connect.Response[v1.UpdateEventDestinationResponse], error)
+	DeleteEventDestination(context.Context, *connect.Request[v1.DeleteEventDestinationRequest]) (*connect.Response[v1.DeleteEventDestinationResponse], error)
+	ListEventSubscriptions(context.Context, *connect.Request[v1.ListEventSubscriptionsRequest]) (*connect.Response[v1.ListEventSubscriptionsResponse], error)
+	CreateEventSubscription(context.Context, *connect.Request[v1.CreateEventSubscriptionRequest]) (*connect.Response[v1.CreateEventSubscriptionResponse], error)
+	ReadEventSubscription(context.Context, *connect.Request[v1.ReadEventSubscriptionRequest]) (*connect.Response[v1.ReadEventSubscriptionResponse], error)
+	UpdateEventSubscription(context.Context, *connect.Request[v1.UpdateEventSubscriptionRequest]) (*connect.Response[v1.UpdateEventSubscriptionResponse], error)
+	DeleteEventSubscription(context.Context, *connect.Request[v1.DeleteEventSubscriptionRequest]) (*connect.Response[v1.DeleteEventSubscriptionResponse], error)
 }
 
 // NewCerbosHubProvisioningServiceClient constructs a client for the
@@ -244,29 +284,103 @@ func NewCerbosHubProvisioningServiceClient(httpClient connect.HTTPClient, baseUR
 			connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("DeleteStore")),
 			connect.WithClientOptions(opts...),
 		),
+		listEventDestinations: connect.NewClient[v1.ListEventDestinationsRequest, v1.ListEventDestinationsResponse](
+			httpClient,
+			baseURL+CerbosHubProvisioningServiceListEventDestinationsProcedure,
+			connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("ListEventDestinations")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		createEventDestination: connect.NewClient[v1.CreateEventDestinationRequest, v1.CreateEventDestinationResponse](
+			httpClient,
+			baseURL+CerbosHubProvisioningServiceCreateEventDestinationProcedure,
+			connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("CreateEventDestination")),
+			connect.WithClientOptions(opts...),
+		),
+		readEventDestination: connect.NewClient[v1.ReadEventDestinationRequest, v1.ReadEventDestinationResponse](
+			httpClient,
+			baseURL+CerbosHubProvisioningServiceReadEventDestinationProcedure,
+			connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("ReadEventDestination")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		updateEventDestination: connect.NewClient[v1.UpdateEventDestinationRequest, v1.UpdateEventDestinationResponse](
+			httpClient,
+			baseURL+CerbosHubProvisioningServiceUpdateEventDestinationProcedure,
+			connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("UpdateEventDestination")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteEventDestination: connect.NewClient[v1.DeleteEventDestinationRequest, v1.DeleteEventDestinationResponse](
+			httpClient,
+			baseURL+CerbosHubProvisioningServiceDeleteEventDestinationProcedure,
+			connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("DeleteEventDestination")),
+			connect.WithClientOptions(opts...),
+		),
+		listEventSubscriptions: connect.NewClient[v1.ListEventSubscriptionsRequest, v1.ListEventSubscriptionsResponse](
+			httpClient,
+			baseURL+CerbosHubProvisioningServiceListEventSubscriptionsProcedure,
+			connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("ListEventSubscriptions")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		createEventSubscription: connect.NewClient[v1.CreateEventSubscriptionRequest, v1.CreateEventSubscriptionResponse](
+			httpClient,
+			baseURL+CerbosHubProvisioningServiceCreateEventSubscriptionProcedure,
+			connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("CreateEventSubscription")),
+			connect.WithClientOptions(opts...),
+		),
+		readEventSubscription: connect.NewClient[v1.ReadEventSubscriptionRequest, v1.ReadEventSubscriptionResponse](
+			httpClient,
+			baseURL+CerbosHubProvisioningServiceReadEventSubscriptionProcedure,
+			connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("ReadEventSubscription")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		updateEventSubscription: connect.NewClient[v1.UpdateEventSubscriptionRequest, v1.UpdateEventSubscriptionResponse](
+			httpClient,
+			baseURL+CerbosHubProvisioningServiceUpdateEventSubscriptionProcedure,
+			connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("UpdateEventSubscription")),
+			connect.WithClientOptions(opts...),
+		),
+		deleteEventSubscription: connect.NewClient[v1.DeleteEventSubscriptionRequest, v1.DeleteEventSubscriptionResponse](
+			httpClient,
+			baseURL+CerbosHubProvisioningServiceDeleteEventSubscriptionProcedure,
+			connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("DeleteEventSubscription")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // cerbosHubProvisioningServiceClient implements CerbosHubProvisioningServiceClient.
 type cerbosHubProvisioningServiceClient struct {
-	listOrganizations  *connect.Client[v1.ListOrganizationsRequest, v1.ListOrganizationsResponse]
-	readOrganization   *connect.Client[v1.ReadOrganizationRequest, v1.ReadOrganizationResponse]
-	updateOrganization *connect.Client[v1.UpdateOrganizationRequest, v1.UpdateOrganizationResponse]
-	listWorkspaces     *connect.Client[v1.ListWorkspacesRequest, v1.ListWorkspacesResponse]
-	createWorkspace    *connect.Client[v1.CreateWorkspaceRequest, v1.CreateWorkspaceResponse]
-	readWorkspace      *connect.Client[v1.ReadWorkspaceRequest, v1.ReadWorkspaceResponse]
-	updateWorkspace    *connect.Client[v1.UpdateWorkspaceRequest, v1.UpdateWorkspaceResponse]
-	deleteWorkspace    *connect.Client[v1.DeleteWorkspaceRequest, v1.DeleteWorkspaceResponse]
-	listDeployments    *connect.Client[v1.ListDeploymentsRequest, v1.ListDeploymentsResponse]
-	createDeployment   *connect.Client[v1.CreateDeploymentRequest, v1.CreateDeploymentResponse]
-	readDeployment     *connect.Client[v1.ReadDeploymentRequest, v1.ReadDeploymentResponse]
-	updateDeployment   *connect.Client[v1.UpdateDeploymentRequest, v1.UpdateDeploymentResponse]
-	deleteDeployment   *connect.Client[v1.DeleteDeploymentRequest, v1.DeleteDeploymentResponse]
-	listStores         *connect.Client[v1.ListStoresRequest, v1.ListStoresResponse]
-	createStore        *connect.Client[v1.CreateStoreRequest, v1.CreateStoreResponse]
-	readStore          *connect.Client[v1.ReadStoreRequest, v1.ReadStoreResponse]
-	updateStore        *connect.Client[v1.UpdateStoreRequest, v1.UpdateStoreResponse]
-	deleteStore        *connect.Client[v1.DeleteStoreRequest, v1.DeleteStoreResponse]
+	listOrganizations       *connect.Client[v1.ListOrganizationsRequest, v1.ListOrganizationsResponse]
+	readOrganization        *connect.Client[v1.ReadOrganizationRequest, v1.ReadOrganizationResponse]
+	updateOrganization      *connect.Client[v1.UpdateOrganizationRequest, v1.UpdateOrganizationResponse]
+	listWorkspaces          *connect.Client[v1.ListWorkspacesRequest, v1.ListWorkspacesResponse]
+	createWorkspace         *connect.Client[v1.CreateWorkspaceRequest, v1.CreateWorkspaceResponse]
+	readWorkspace           *connect.Client[v1.ReadWorkspaceRequest, v1.ReadWorkspaceResponse]
+	updateWorkspace         *connect.Client[v1.UpdateWorkspaceRequest, v1.UpdateWorkspaceResponse]
+	deleteWorkspace         *connect.Client[v1.DeleteWorkspaceRequest, v1.DeleteWorkspaceResponse]
+	listDeployments         *connect.Client[v1.ListDeploymentsRequest, v1.ListDeploymentsResponse]
+	createDeployment        *connect.Client[v1.CreateDeploymentRequest, v1.CreateDeploymentResponse]
+	readDeployment          *connect.Client[v1.ReadDeploymentRequest, v1.ReadDeploymentResponse]
+	updateDeployment        *connect.Client[v1.UpdateDeploymentRequest, v1.UpdateDeploymentResponse]
+	deleteDeployment        *connect.Client[v1.DeleteDeploymentRequest, v1.DeleteDeploymentResponse]
+	listStores              *connect.Client[v1.ListStoresRequest, v1.ListStoresResponse]
+	createStore             *connect.Client[v1.CreateStoreRequest, v1.CreateStoreResponse]
+	readStore               *connect.Client[v1.ReadStoreRequest, v1.ReadStoreResponse]
+	updateStore             *connect.Client[v1.UpdateStoreRequest, v1.UpdateStoreResponse]
+	deleteStore             *connect.Client[v1.DeleteStoreRequest, v1.DeleteStoreResponse]
+	listEventDestinations   *connect.Client[v1.ListEventDestinationsRequest, v1.ListEventDestinationsResponse]
+	createEventDestination  *connect.Client[v1.CreateEventDestinationRequest, v1.CreateEventDestinationResponse]
+	readEventDestination    *connect.Client[v1.ReadEventDestinationRequest, v1.ReadEventDestinationResponse]
+	updateEventDestination  *connect.Client[v1.UpdateEventDestinationRequest, v1.UpdateEventDestinationResponse]
+	deleteEventDestination  *connect.Client[v1.DeleteEventDestinationRequest, v1.DeleteEventDestinationResponse]
+	listEventSubscriptions  *connect.Client[v1.ListEventSubscriptionsRequest, v1.ListEventSubscriptionsResponse]
+	createEventSubscription *connect.Client[v1.CreateEventSubscriptionRequest, v1.CreateEventSubscriptionResponse]
+	readEventSubscription   *connect.Client[v1.ReadEventSubscriptionRequest, v1.ReadEventSubscriptionResponse]
+	updateEventSubscription *connect.Client[v1.UpdateEventSubscriptionRequest, v1.UpdateEventSubscriptionResponse]
+	deleteEventSubscription *connect.Client[v1.DeleteEventSubscriptionRequest, v1.DeleteEventSubscriptionResponse]
 }
 
 // ListOrganizations calls cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListOrganizations.
@@ -360,6 +474,66 @@ func (c *cerbosHubProvisioningServiceClient) DeleteStore(ctx context.Context, re
 	return c.deleteStore.CallUnary(ctx, req)
 }
 
+// ListEventDestinations calls
+// cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListEventDestinations.
+func (c *cerbosHubProvisioningServiceClient) ListEventDestinations(ctx context.Context, req *connect.Request[v1.ListEventDestinationsRequest]) (*connect.Response[v1.ListEventDestinationsResponse], error) {
+	return c.listEventDestinations.CallUnary(ctx, req)
+}
+
+// CreateEventDestination calls
+// cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateEventDestination.
+func (c *cerbosHubProvisioningServiceClient) CreateEventDestination(ctx context.Context, req *connect.Request[v1.CreateEventDestinationRequest]) (*connect.Response[v1.CreateEventDestinationResponse], error) {
+	return c.createEventDestination.CallUnary(ctx, req)
+}
+
+// ReadEventDestination calls
+// cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadEventDestination.
+func (c *cerbosHubProvisioningServiceClient) ReadEventDestination(ctx context.Context, req *connect.Request[v1.ReadEventDestinationRequest]) (*connect.Response[v1.ReadEventDestinationResponse], error) {
+	return c.readEventDestination.CallUnary(ctx, req)
+}
+
+// UpdateEventDestination calls
+// cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateEventDestination.
+func (c *cerbosHubProvisioningServiceClient) UpdateEventDestination(ctx context.Context, req *connect.Request[v1.UpdateEventDestinationRequest]) (*connect.Response[v1.UpdateEventDestinationResponse], error) {
+	return c.updateEventDestination.CallUnary(ctx, req)
+}
+
+// DeleteEventDestination calls
+// cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteEventDestination.
+func (c *cerbosHubProvisioningServiceClient) DeleteEventDestination(ctx context.Context, req *connect.Request[v1.DeleteEventDestinationRequest]) (*connect.Response[v1.DeleteEventDestinationResponse], error) {
+	return c.deleteEventDestination.CallUnary(ctx, req)
+}
+
+// ListEventSubscriptions calls
+// cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListEventSubscriptions.
+func (c *cerbosHubProvisioningServiceClient) ListEventSubscriptions(ctx context.Context, req *connect.Request[v1.ListEventSubscriptionsRequest]) (*connect.Response[v1.ListEventSubscriptionsResponse], error) {
+	return c.listEventSubscriptions.CallUnary(ctx, req)
+}
+
+// CreateEventSubscription calls
+// cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateEventSubscription.
+func (c *cerbosHubProvisioningServiceClient) CreateEventSubscription(ctx context.Context, req *connect.Request[v1.CreateEventSubscriptionRequest]) (*connect.Response[v1.CreateEventSubscriptionResponse], error) {
+	return c.createEventSubscription.CallUnary(ctx, req)
+}
+
+// ReadEventSubscription calls
+// cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadEventSubscription.
+func (c *cerbosHubProvisioningServiceClient) ReadEventSubscription(ctx context.Context, req *connect.Request[v1.ReadEventSubscriptionRequest]) (*connect.Response[v1.ReadEventSubscriptionResponse], error) {
+	return c.readEventSubscription.CallUnary(ctx, req)
+}
+
+// UpdateEventSubscription calls
+// cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateEventSubscription.
+func (c *cerbosHubProvisioningServiceClient) UpdateEventSubscription(ctx context.Context, req *connect.Request[v1.UpdateEventSubscriptionRequest]) (*connect.Response[v1.UpdateEventSubscriptionResponse], error) {
+	return c.updateEventSubscription.CallUnary(ctx, req)
+}
+
+// DeleteEventSubscription calls
+// cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteEventSubscription.
+func (c *cerbosHubProvisioningServiceClient) DeleteEventSubscription(ctx context.Context, req *connect.Request[v1.DeleteEventSubscriptionRequest]) (*connect.Response[v1.DeleteEventSubscriptionResponse], error) {
+	return c.deleteEventSubscription.CallUnary(ctx, req)
+}
+
 // CerbosHubProvisioningServiceHandler is an implementation of the
 // cerbos.cloud.provision.v1.CerbosHubProvisioningService service.
 type CerbosHubProvisioningServiceHandler interface {
@@ -381,6 +555,16 @@ type CerbosHubProvisioningServiceHandler interface {
 	ReadStore(context.Context, *connect.Request[v1.ReadStoreRequest]) (*connect.Response[v1.ReadStoreResponse], error)
 	UpdateStore(context.Context, *connect.Request[v1.UpdateStoreRequest]) (*connect.Response[v1.UpdateStoreResponse], error)
 	DeleteStore(context.Context, *connect.Request[v1.DeleteStoreRequest]) (*connect.Response[v1.DeleteStoreResponse], error)
+	ListEventDestinations(context.Context, *connect.Request[v1.ListEventDestinationsRequest]) (*connect.Response[v1.ListEventDestinationsResponse], error)
+	CreateEventDestination(context.Context, *connect.Request[v1.CreateEventDestinationRequest]) (*connect.Response[v1.CreateEventDestinationResponse], error)
+	ReadEventDestination(context.Context, *connect.Request[v1.ReadEventDestinationRequest]) (*connect.Response[v1.ReadEventDestinationResponse], error)
+	UpdateEventDestination(context.Context, *connect.Request[v1.UpdateEventDestinationRequest]) (*connect.Response[v1.UpdateEventDestinationResponse], error)
+	DeleteEventDestination(context.Context, *connect.Request[v1.DeleteEventDestinationRequest]) (*connect.Response[v1.DeleteEventDestinationResponse], error)
+	ListEventSubscriptions(context.Context, *connect.Request[v1.ListEventSubscriptionsRequest]) (*connect.Response[v1.ListEventSubscriptionsResponse], error)
+	CreateEventSubscription(context.Context, *connect.Request[v1.CreateEventSubscriptionRequest]) (*connect.Response[v1.CreateEventSubscriptionResponse], error)
+	ReadEventSubscription(context.Context, *connect.Request[v1.ReadEventSubscriptionRequest]) (*connect.Response[v1.ReadEventSubscriptionResponse], error)
+	UpdateEventSubscription(context.Context, *connect.Request[v1.UpdateEventSubscriptionRequest]) (*connect.Response[v1.UpdateEventSubscriptionResponse], error)
+	DeleteEventSubscription(context.Context, *connect.Request[v1.DeleteEventSubscriptionRequest]) (*connect.Response[v1.DeleteEventSubscriptionResponse], error)
 }
 
 // NewCerbosHubProvisioningServiceHandler builds an HTTP handler from the service implementation. It
@@ -506,6 +690,70 @@ func NewCerbosHubProvisioningServiceHandler(svc CerbosHubProvisioningServiceHand
 		connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("DeleteStore")),
 		connect.WithHandlerOptions(opts...),
 	)
+	cerbosHubProvisioningServiceListEventDestinationsHandler := connect.NewUnaryHandler(
+		CerbosHubProvisioningServiceListEventDestinationsProcedure,
+		svc.ListEventDestinations,
+		connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("ListEventDestinations")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	cerbosHubProvisioningServiceCreateEventDestinationHandler := connect.NewUnaryHandler(
+		CerbosHubProvisioningServiceCreateEventDestinationProcedure,
+		svc.CreateEventDestination,
+		connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("CreateEventDestination")),
+		connect.WithHandlerOptions(opts...),
+	)
+	cerbosHubProvisioningServiceReadEventDestinationHandler := connect.NewUnaryHandler(
+		CerbosHubProvisioningServiceReadEventDestinationProcedure,
+		svc.ReadEventDestination,
+		connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("ReadEventDestination")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	cerbosHubProvisioningServiceUpdateEventDestinationHandler := connect.NewUnaryHandler(
+		CerbosHubProvisioningServiceUpdateEventDestinationProcedure,
+		svc.UpdateEventDestination,
+		connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("UpdateEventDestination")),
+		connect.WithHandlerOptions(opts...),
+	)
+	cerbosHubProvisioningServiceDeleteEventDestinationHandler := connect.NewUnaryHandler(
+		CerbosHubProvisioningServiceDeleteEventDestinationProcedure,
+		svc.DeleteEventDestination,
+		connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("DeleteEventDestination")),
+		connect.WithHandlerOptions(opts...),
+	)
+	cerbosHubProvisioningServiceListEventSubscriptionsHandler := connect.NewUnaryHandler(
+		CerbosHubProvisioningServiceListEventSubscriptionsProcedure,
+		svc.ListEventSubscriptions,
+		connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("ListEventSubscriptions")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	cerbosHubProvisioningServiceCreateEventSubscriptionHandler := connect.NewUnaryHandler(
+		CerbosHubProvisioningServiceCreateEventSubscriptionProcedure,
+		svc.CreateEventSubscription,
+		connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("CreateEventSubscription")),
+		connect.WithHandlerOptions(opts...),
+	)
+	cerbosHubProvisioningServiceReadEventSubscriptionHandler := connect.NewUnaryHandler(
+		CerbosHubProvisioningServiceReadEventSubscriptionProcedure,
+		svc.ReadEventSubscription,
+		connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("ReadEventSubscription")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	cerbosHubProvisioningServiceUpdateEventSubscriptionHandler := connect.NewUnaryHandler(
+		CerbosHubProvisioningServiceUpdateEventSubscriptionProcedure,
+		svc.UpdateEventSubscription,
+		connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("UpdateEventSubscription")),
+		connect.WithHandlerOptions(opts...),
+	)
+	cerbosHubProvisioningServiceDeleteEventSubscriptionHandler := connect.NewUnaryHandler(
+		CerbosHubProvisioningServiceDeleteEventSubscriptionProcedure,
+		svc.DeleteEventSubscription,
+		connect.WithSchema(cerbosHubProvisioningServiceMethods.ByName("DeleteEventSubscription")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/cerbos.cloud.provision.v1.CerbosHubProvisioningService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case CerbosHubProvisioningServiceListOrganizationsProcedure:
@@ -544,6 +792,26 @@ func NewCerbosHubProvisioningServiceHandler(svc CerbosHubProvisioningServiceHand
 			cerbosHubProvisioningServiceUpdateStoreHandler.ServeHTTP(w, r)
 		case CerbosHubProvisioningServiceDeleteStoreProcedure:
 			cerbosHubProvisioningServiceDeleteStoreHandler.ServeHTTP(w, r)
+		case CerbosHubProvisioningServiceListEventDestinationsProcedure:
+			cerbosHubProvisioningServiceListEventDestinationsHandler.ServeHTTP(w, r)
+		case CerbosHubProvisioningServiceCreateEventDestinationProcedure:
+			cerbosHubProvisioningServiceCreateEventDestinationHandler.ServeHTTP(w, r)
+		case CerbosHubProvisioningServiceReadEventDestinationProcedure:
+			cerbosHubProvisioningServiceReadEventDestinationHandler.ServeHTTP(w, r)
+		case CerbosHubProvisioningServiceUpdateEventDestinationProcedure:
+			cerbosHubProvisioningServiceUpdateEventDestinationHandler.ServeHTTP(w, r)
+		case CerbosHubProvisioningServiceDeleteEventDestinationProcedure:
+			cerbosHubProvisioningServiceDeleteEventDestinationHandler.ServeHTTP(w, r)
+		case CerbosHubProvisioningServiceListEventSubscriptionsProcedure:
+			cerbosHubProvisioningServiceListEventSubscriptionsHandler.ServeHTTP(w, r)
+		case CerbosHubProvisioningServiceCreateEventSubscriptionProcedure:
+			cerbosHubProvisioningServiceCreateEventSubscriptionHandler.ServeHTTP(w, r)
+		case CerbosHubProvisioningServiceReadEventSubscriptionProcedure:
+			cerbosHubProvisioningServiceReadEventSubscriptionHandler.ServeHTTP(w, r)
+		case CerbosHubProvisioningServiceUpdateEventSubscriptionProcedure:
+			cerbosHubProvisioningServiceUpdateEventSubscriptionHandler.ServeHTTP(w, r)
+		case CerbosHubProvisioningServiceDeleteEventSubscriptionProcedure:
+			cerbosHubProvisioningServiceDeleteEventSubscriptionHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -623,4 +891,44 @@ func (UnimplementedCerbosHubProvisioningServiceHandler) UpdateStore(context.Cont
 
 func (UnimplementedCerbosHubProvisioningServiceHandler) DeleteStore(context.Context, *connect.Request[v1.DeleteStoreRequest]) (*connect.Response[v1.DeleteStoreResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteStore is not implemented"))
+}
+
+func (UnimplementedCerbosHubProvisioningServiceHandler) ListEventDestinations(context.Context, *connect.Request[v1.ListEventDestinationsRequest]) (*connect.Response[v1.ListEventDestinationsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListEventDestinations is not implemented"))
+}
+
+func (UnimplementedCerbosHubProvisioningServiceHandler) CreateEventDestination(context.Context, *connect.Request[v1.CreateEventDestinationRequest]) (*connect.Response[v1.CreateEventDestinationResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateEventDestination is not implemented"))
+}
+
+func (UnimplementedCerbosHubProvisioningServiceHandler) ReadEventDestination(context.Context, *connect.Request[v1.ReadEventDestinationRequest]) (*connect.Response[v1.ReadEventDestinationResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadEventDestination is not implemented"))
+}
+
+func (UnimplementedCerbosHubProvisioningServiceHandler) UpdateEventDestination(context.Context, *connect.Request[v1.UpdateEventDestinationRequest]) (*connect.Response[v1.UpdateEventDestinationResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateEventDestination is not implemented"))
+}
+
+func (UnimplementedCerbosHubProvisioningServiceHandler) DeleteEventDestination(context.Context, *connect.Request[v1.DeleteEventDestinationRequest]) (*connect.Response[v1.DeleteEventDestinationResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteEventDestination is not implemented"))
+}
+
+func (UnimplementedCerbosHubProvisioningServiceHandler) ListEventSubscriptions(context.Context, *connect.Request[v1.ListEventSubscriptionsRequest]) (*connect.Response[v1.ListEventSubscriptionsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListEventSubscriptions is not implemented"))
+}
+
+func (UnimplementedCerbosHubProvisioningServiceHandler) CreateEventSubscription(context.Context, *connect.Request[v1.CreateEventSubscriptionRequest]) (*connect.Response[v1.CreateEventSubscriptionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateEventSubscription is not implemented"))
+}
+
+func (UnimplementedCerbosHubProvisioningServiceHandler) ReadEventSubscription(context.Context, *connect.Request[v1.ReadEventSubscriptionRequest]) (*connect.Response[v1.ReadEventSubscriptionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadEventSubscription is not implemented"))
+}
+
+func (UnimplementedCerbosHubProvisioningServiceHandler) UpdateEventSubscription(context.Context, *connect.Request[v1.UpdateEventSubscriptionRequest]) (*connect.Response[v1.UpdateEventSubscriptionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateEventSubscription is not implemented"))
+}
+
+func (UnimplementedCerbosHubProvisioningServiceHandler) DeleteEventSubscription(context.Context, *connect.Request[v1.DeleteEventSubscriptionRequest]) (*connect.Response[v1.DeleteEventSubscriptionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteEventSubscription is not implemented"))
 }

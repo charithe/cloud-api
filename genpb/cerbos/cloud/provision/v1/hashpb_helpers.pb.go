@@ -8,6 +8,8 @@ import (
 	anypb "google.golang.org/protobuf/types/known/anypb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	hash "hash"
+	maps "maps"
+	slices "slices"
 	sync "sync"
 	unsafe "unsafe"
 )
@@ -73,6 +75,48 @@ func cerbos_cloud_provision_v1_CreateDeploymentResponse_hashpb_sum(m *CreateDepl
 	}
 }
 
+func cerbos_cloud_provision_v1_CreateEventDestinationRequest_hashpb_sum(m *CreateEventDestinationRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.CreateEventDestinationRequest.organization"]; !ok {
+		if m.GetOrganization() != nil {
+			cerbos_cloud_provision_v1_Resource_Organization_hashpb_sum(m.GetOrganization(), hasher, ignore, b)
+		}
+	}
+	if _, ok := ignore["cerbos.cloud.provision.v1.CreateEventDestinationRequest.event_destination"]; !ok {
+		if m.GetEventDestination() != nil {
+			cerbos_cloud_provision_v1_EventDestination_hashpb_sum(m.GetEventDestination(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_CreateEventDestinationResponse_hashpb_sum(m *CreateEventDestinationResponse, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.CreateEventDestinationResponse.event_destination"]; !ok {
+		if m.GetEventDestination() != nil {
+			cerbos_cloud_provision_v1_EventDestination_hashpb_sum(m.GetEventDestination(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_CreateEventSubscriptionRequest_hashpb_sum(m *CreateEventSubscriptionRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.CreateEventSubscriptionRequest.event_destination"]; !ok {
+		if m.GetEventDestination() != nil {
+			cerbos_cloud_provision_v1_Resource_EventDestination_hashpb_sum(m.GetEventDestination(), hasher, ignore, b)
+		}
+	}
+	if _, ok := ignore["cerbos.cloud.provision.v1.CreateEventSubscriptionRequest.event_subscription"]; !ok {
+		if m.GetEventSubscription() != nil {
+			cerbos_cloud_provision_v1_EventSubscription_hashpb_sum(m.GetEventSubscription(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_CreateEventSubscriptionResponse_hashpb_sum(m *CreateEventSubscriptionResponse, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.CreateEventSubscriptionResponse.event_subscription"]; !ok {
+		if m.GetEventSubscription() != nil {
+			cerbos_cloud_provision_v1_EventSubscription_hashpb_sum(m.GetEventSubscription(), hasher, ignore, b)
+		}
+	}
+}
+
 func cerbos_cloud_provision_v1_CreateStoreRequest_hashpb_sum(m *CreateStoreRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
 	if _, ok := ignore["cerbos.cloud.provision.v1.CreateStoreRequest.workspace"]; !ok {
 		if m.GetWorkspace() != nil {
@@ -122,6 +166,28 @@ func cerbos_cloud_provision_v1_DeleteDeploymentRequest_hashpb_sum(m *DeleteDeplo
 }
 
 func cerbos_cloud_provision_v1_DeleteDeploymentResponse_hashpb_sum(m *DeleteDeploymentResponse, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+}
+
+func cerbos_cloud_provision_v1_DeleteEventDestinationRequest_hashpb_sum(m *DeleteEventDestinationRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.DeleteEventDestinationRequest.resource_id"]; !ok {
+		if m.GetResourceId() != nil {
+			cerbos_cloud_provision_v1_Resource_EventDestination_hashpb_sum(m.GetResourceId(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_DeleteEventDestinationResponse_hashpb_sum(m *DeleteEventDestinationResponse, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+}
+
+func cerbos_cloud_provision_v1_DeleteEventSubscriptionRequest_hashpb_sum(m *DeleteEventSubscriptionRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.DeleteEventSubscriptionRequest.resource_id"]; !ok {
+		if m.GetResourceId() != nil {
+			cerbos_cloud_provision_v1_Resource_EventSubscription_hashpb_sum(m.GetResourceId(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_DeleteEventSubscriptionResponse_hashpb_sum(m *DeleteEventSubscriptionResponse, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
 }
 
 func cerbos_cloud_provision_v1_DeleteStoreRequest_hashpb_sum(m *DeleteStoreRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
@@ -216,6 +282,105 @@ func cerbos_cloud_provision_v1_Deployment_hashpb_sum(m *Deployment, hasher hash.
 	}
 }
 
+func cerbos_cloud_provision_v1_EventDestination_WebHook_hashpb_sum(m *EventDestination_WebHook, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.EventDestination.WebHook.url"]; !ok {
+		_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(m.GetUrl()))))
+		_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.GetUrl()), len(m.GetUrl())))
+	}
+	if _, ok := ignore["cerbos.cloud.provision.v1.EventDestination.WebHook.payload_format"]; !ok {
+		_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(m.GetPayloadFormat())))
+	}
+	if _, ok := ignore["cerbos.cloud.provision.v1.EventDestination.WebHook.secret"]; !ok {
+		_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(m.GetSecret()))))
+		_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.GetSecret()), len(m.GetSecret())))
+	}
+	if _, ok := ignore["cerbos.cloud.provision.v1.EventDestination.WebHook.headers"]; !ok {
+		if len(m.Headers) > 0 {
+			if len(m.Headers) <= 32 {
+				kp := hashpb_stringKeyPool.Get().(*[]string)
+				keys := (*kp)[:0]
+				for k := range m.Headers {
+					keys = append(keys, k)
+				}
+				slices.Sort(keys)
+				for _, k := range keys {
+					_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(k))))
+					_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(k), len(k)))
+					_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(m.Headers[k]))))
+					_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.Headers[k]), len(m.Headers[k])))
+				}
+				clear(keys)
+				*kp = keys
+				hashpb_stringKeyPool.Put(kp)
+			} else {
+				for _, k := range slices.Sorted(maps.Keys(m.Headers)) {
+					_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(k))))
+					_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(k), len(k)))
+					_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(m.Headers[k]))))
+					_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.Headers[k]), len(m.Headers[k])))
+				}
+			}
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_EventDestination_hashpb_sum(m *EventDestination, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.EventDestination.resource_id"]; !ok {
+		if m.GetResourceId() != nil {
+			cerbos_cloud_provision_v1_Resource_EventDestination_hashpb_sum(m.GetResourceId(), hasher, ignore, b)
+		}
+	}
+	if _, ok := ignore["cerbos.cloud.provision.v1.EventDestination.name"]; !ok {
+		_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(m.GetName()))))
+		_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.GetName()), len(m.GetName())))
+	}
+	if m.Destination != nil {
+		if _, ok := ignore["cerbos.cloud.provision.v1.EventDestination.destination"]; !ok {
+			switch t := m.Destination.(type) {
+			case *EventDestination_Webhook:
+				if t.Webhook != nil {
+					cerbos_cloud_provision_v1_EventDestination_WebHook_hashpb_sum(t.Webhook, hasher, ignore, b)
+				}
+			}
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_EventSubscription_Filter_hashpb_sum(m *EventSubscription_Filter, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if m.Scope != nil {
+		if _, ok := ignore["cerbos.cloud.provision.v1.EventSubscription.Filter.scope"]; !ok {
+			switch t := m.Scope.(type) {
+			case *EventSubscription_Filter_WorkspaceId:
+				_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(t.WorkspaceId))))
+				_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(t.WorkspaceId), len(t.WorkspaceId)))
+			case *EventSubscription_Filter_DeploymentId:
+				_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(t.DeploymentId))))
+				_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(t.DeploymentId), len(t.DeploymentId)))
+			}
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_EventSubscription_hashpb_sum(m *EventSubscription, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.EventSubscription.resource_id"]; !ok {
+		if m.GetResourceId() != nil {
+			cerbos_cloud_provision_v1_Resource_EventSubscription_hashpb_sum(m.GetResourceId(), hasher, ignore, b)
+		}
+	}
+	if _, ok := ignore["cerbos.cloud.provision.v1.EventSubscription.kind"]; !ok {
+		_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(m.GetKind())))
+	}
+	if _, ok := ignore["cerbos.cloud.provision.v1.EventSubscription.filters"]; !ok {
+		if len(m.Filters) > 0 {
+			for _, v := range m.Filters {
+				if v != nil {
+					cerbos_cloud_provision_v1_EventSubscription_Filter_hashpb_sum(v, hasher, ignore, b)
+				}
+			}
+		}
+	}
+}
+
 func cerbos_cloud_provision_v1_ListDeploymentsRequest_hashpb_sum(m *ListDeploymentsRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
 	if _, ok := ignore["cerbos.cloud.provision.v1.ListDeploymentsRequest.workspace"]; !ok {
 		if m.GetWorkspace() != nil {
@@ -230,6 +395,46 @@ func cerbos_cloud_provision_v1_ListDeploymentsResponse_hashpb_sum(m *ListDeploym
 			for _, v := range m.Deployments {
 				if v != nil {
 					cerbos_cloud_provision_v1_Deployment_hashpb_sum(v, hasher, ignore, b)
+				}
+			}
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_ListEventDestinationsRequest_hashpb_sum(m *ListEventDestinationsRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.ListEventDestinationsRequest.organization_id"]; !ok {
+		if m.GetOrganizationId() != nil {
+			cerbos_cloud_provision_v1_Resource_Organization_hashpb_sum(m.GetOrganizationId(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_ListEventDestinationsResponse_hashpb_sum(m *ListEventDestinationsResponse, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.ListEventDestinationsResponse.event_destinations"]; !ok {
+		if len(m.EventDestinations) > 0 {
+			for _, v := range m.EventDestinations {
+				if v != nil {
+					cerbos_cloud_provision_v1_EventDestination_hashpb_sum(v, hasher, ignore, b)
+				}
+			}
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_ListEventSubscriptionsRequest_hashpb_sum(m *ListEventSubscriptionsRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.ListEventSubscriptionsRequest.event_destination_id"]; !ok {
+		if m.GetEventDestinationId() != nil {
+			cerbos_cloud_provision_v1_Resource_EventDestination_hashpb_sum(m.GetEventDestinationId(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_ListEventSubscriptionsResponse_hashpb_sum(m *ListEventSubscriptionsResponse, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.ListEventSubscriptionsResponse.event_subscriptions"]; !ok {
+		if len(m.EventSubscriptions) > 0 {
+			for _, v := range m.EventSubscriptions {
+				if v != nil {
+					cerbos_cloud_provision_v1_EventSubscription_hashpb_sum(v, hasher, ignore, b)
 				}
 			}
 		}
@@ -319,6 +524,38 @@ func cerbos_cloud_provision_v1_ReadDeploymentResponse_hashpb_sum(m *ReadDeployme
 	}
 }
 
+func cerbos_cloud_provision_v1_ReadEventDestinationRequest_hashpb_sum(m *ReadEventDestinationRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.ReadEventDestinationRequest.resource_id"]; !ok {
+		if m.GetResourceId() != nil {
+			cerbos_cloud_provision_v1_Resource_EventDestination_hashpb_sum(m.GetResourceId(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_ReadEventDestinationResponse_hashpb_sum(m *ReadEventDestinationResponse, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.ReadEventDestinationResponse.event_destination"]; !ok {
+		if m.GetEventDestination() != nil {
+			cerbos_cloud_provision_v1_EventDestination_hashpb_sum(m.GetEventDestination(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_ReadEventSubscriptionRequest_hashpb_sum(m *ReadEventSubscriptionRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.ReadEventSubscriptionRequest.resource_id"]; !ok {
+		if m.GetResourceId() != nil {
+			cerbos_cloud_provision_v1_Resource_EventSubscription_hashpb_sum(m.GetResourceId(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_ReadEventSubscriptionResponse_hashpb_sum(m *ReadEventSubscriptionResponse, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.ReadEventSubscriptionResponse.event_subscription"]; !ok {
+		if m.GetEventSubscription() != nil {
+			cerbos_cloud_provision_v1_EventSubscription_hashpb_sum(m.GetEventSubscription(), hasher, ignore, b)
+		}
+	}
+}
+
 func cerbos_cloud_provision_v1_ReadOrganizationRequest_hashpb_sum(m *ReadOrganizationRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
 	if _, ok := ignore["cerbos.cloud.provision.v1.ReadOrganizationRequest.resource_id"]; !ok {
 		if m.GetResourceId() != nil {
@@ -377,6 +614,32 @@ func cerbos_cloud_provision_v1_Resource_Deployment_hashpb_sum(m *Resource_Deploy
 		_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.GetWorkspaceId()), len(m.GetWorkspaceId())))
 	}
 	if _, ok := ignore["cerbos.cloud.provision.v1.Resource.Deployment.id"]; !ok {
+		_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(m.GetId()))))
+		_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.GetId()), len(m.GetId())))
+	}
+}
+
+func cerbos_cloud_provision_v1_Resource_EventDestination_hashpb_sum(m *Resource_EventDestination, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.Resource.EventDestination.organization_id"]; !ok {
+		_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(m.GetOrganizationId()))))
+		_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.GetOrganizationId()), len(m.GetOrganizationId())))
+	}
+	if _, ok := ignore["cerbos.cloud.provision.v1.Resource.EventDestination.id"]; !ok {
+		_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(m.GetId()))))
+		_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.GetId()), len(m.GetId())))
+	}
+}
+
+func cerbos_cloud_provision_v1_Resource_EventSubscription_hashpb_sum(m *Resource_EventSubscription, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.Resource.EventSubscription.organization_id"]; !ok {
+		_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(m.GetOrganizationId()))))
+		_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.GetOrganizationId()), len(m.GetOrganizationId())))
+	}
+	if _, ok := ignore["cerbos.cloud.provision.v1.Resource.EventSubscription.event_destination_id"]; !ok {
+		_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(m.GetEventDestinationId()))))
+		_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.GetEventDestinationId()), len(m.GetEventDestinationId())))
+	}
+	if _, ok := ignore["cerbos.cloud.provision.v1.Resource.EventSubscription.id"]; !ok {
 		_, _ = hasher.Write(protowire.AppendVarint(b[:0], uint64(len(m.GetId()))))
 		_, _ = hasher.Write(unsafe.Slice(unsafe.StringData(m.GetId()), len(m.GetId())))
 	}
@@ -449,6 +712,14 @@ func cerbos_cloud_provision_v1_Resource_hashpb_sum(m *Resource, hasher hash.Hash
 			case *Resource_Deployment_:
 				if t.Deployment != nil {
 					cerbos_cloud_provision_v1_Resource_Deployment_hashpb_sum(t.Deployment, hasher, ignore, b)
+				}
+			case *Resource_EventDestination_:
+				if t.EventDestination != nil {
+					cerbos_cloud_provision_v1_Resource_EventDestination_hashpb_sum(t.EventDestination, hasher, ignore, b)
+				}
+			case *Resource_EventSubscription_:
+				if t.EventSubscription != nil {
+					cerbos_cloud_provision_v1_Resource_EventSubscription_hashpb_sum(t.EventSubscription, hasher, ignore, b)
 				}
 			}
 		}
@@ -554,6 +825,38 @@ func cerbos_cloud_provision_v1_UpdateDeploymentResponse_hashpb_sum(m *UpdateDepl
 	if _, ok := ignore["cerbos.cloud.provision.v1.UpdateDeploymentResponse.deployment"]; !ok {
 		if m.GetDeployment() != nil {
 			cerbos_cloud_provision_v1_Deployment_hashpb_sum(m.GetDeployment(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_UpdateEventDestinationRequest_hashpb_sum(m *UpdateEventDestinationRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.UpdateEventDestinationRequest.event_destination"]; !ok {
+		if m.GetEventDestination() != nil {
+			cerbos_cloud_provision_v1_EventDestination_hashpb_sum(m.GetEventDestination(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_UpdateEventDestinationResponse_hashpb_sum(m *UpdateEventDestinationResponse, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.UpdateEventDestinationResponse.event_destination"]; !ok {
+		if m.GetEventDestination() != nil {
+			cerbos_cloud_provision_v1_EventDestination_hashpb_sum(m.GetEventDestination(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_UpdateEventSubscriptionRequest_hashpb_sum(m *UpdateEventSubscriptionRequest, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.UpdateEventSubscriptionRequest.event_subscription"]; !ok {
+		if m.GetEventSubscription() != nil {
+			cerbos_cloud_provision_v1_EventSubscription_hashpb_sum(m.GetEventSubscription(), hasher, ignore, b)
+		}
+	}
+}
+
+func cerbos_cloud_provision_v1_UpdateEventSubscriptionResponse_hashpb_sum(m *UpdateEventSubscriptionResponse, hasher hash.Hash, ignore map[string]struct{}, b *[10]byte) {
+	if _, ok := ignore["cerbos.cloud.provision.v1.UpdateEventSubscriptionResponse.event_subscription"]; !ok {
+		if m.GetEventSubscription() != nil {
+			cerbos_cloud_provision_v1_EventSubscription_hashpb_sum(m.GetEventSubscription(), hasher, ignore, b)
 		}
 	}
 }

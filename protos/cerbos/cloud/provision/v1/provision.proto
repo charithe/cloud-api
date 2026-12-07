@@ -40,6 +40,17 @@ message Resource {
     string id = 3 [(buf.validate.field).string.len = 12];
   }
 
+  message EventDestination {
+    string organization_id = 1 [(buf.validate.field).string.len = 12];
+    string id = 2 [(buf.validate.field).string.len = 12];
+  }
+
+  message EventSubscription {
+    string organization_id = 1 [(buf.validate.field).string.len = 12];
+    string event_destination_id = 2 [(buf.validate.field).string.len = 12];
+    string id = 3 [(buf.validate.field).string.len = 12];
+  }
+
   oneof kind {
     option (buf.validate.oneof).required = true;
     Organization organization = 1;
@@ -47,6 +58,8 @@ message Resource {
     Playground playground = 3;
     Store store = 4;
     Deployment deployment = 5;
+    EventDestination event_destination = 6;
+    EventSubscription event_subscription = 7;
   }
 }
 
@@ -110,6 +123,55 @@ message DeploymentSignOffConfiguration {
     gt: 0
     lt: 5
   }];
+}
+
+message EventDestination {
+  message WebHook {
+    enum PayloadFormat {
+      PAYLOAD_FORMAT_UNSPECIFIED = 0;
+      PAYLOAD_FORMAT_JSON = 1;
+      PAYLOAD_FORMAT_SLACK = 2;
+    }
+
+    string url = 1 [(buf.validate.field).string.uri = true];
+    PayloadFormat payload_format = 2 [(buf.validate.field).enum = {
+      not_in: [0]
+    }];
+    string secret = 3;
+    map<string, string> headers = 4;
+  }
+
+  Resource.EventDestination resource_id = 1;
+  string name = 2 [(buf.validate.field).string = {
+    min_len: 0
+    max_len: 128
+  }];
+  oneof destination {
+    option (buf.validate.oneof).required = true;
+    WebHook webhook = 3;
+  }
+}
+
+message EventSubscription {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_ALL = 1;
+    KIND_BUILD_FINISHED = 2;
+    KIND_BUNDLE_PUBLISHED = 3;
+  }
+
+  message Filter {
+    oneof scope {
+      string workspace_id = 1 [(buf.validate.field).string.len = 12];
+      string deployment_id = 2 [(buf.validate.field).string.len = 12];
+    }
+  }
+
+  Resource.EventSubscription resource_id = 1;
+  Kind kind = 2 [(buf.validate.field).enum = {
+    not_in: [0]
+  }];
+  repeated Filter filters = 3;
 }
 
 message ListOrganizationsRequest {}
@@ -296,6 +358,84 @@ message DeleteDeploymentRequest {
 
 message DeleteDeploymentResponse {}
 
+message CreateEventDestinationRequest {
+  Resource.Organization organization = 1 [(buf.validate.field).required = true];
+  EventDestination event_destination = 2 [(buf.validate.field).required = true];
+}
+
+message CreateEventDestinationResponse {
+  EventDestination event_destination = 2;
+}
+
+message ReadEventDestinationRequest {
+  Resource.EventDestination resource_id = 1 [(buf.validate.field).required = true];
+}
+
+message ReadEventDestinationResponse {
+  EventDestination event_destination = 1;
+}
+
+message UpdateEventDestinationRequest {
+  EventDestination event_destination = 1 [(buf.validate.field).required = true];
+}
+
+message UpdateEventDestinationResponse {
+  EventDestination event_destination = 1;
+}
+
+message DeleteEventDestinationRequest {
+  Resource.EventDestination resource_id = 1 [(buf.validate.field).required = true];
+}
+
+message DeleteEventDestinationResponse {}
+
+message ListEventDestinationsRequest {
+  Resource.Organization organization_id = 1;
+}
+
+message ListEventDestinationsResponse {
+  repeated EventDestination event_destinations = 1;
+}
+
+message CreateEventSubscriptionRequest {
+  Resource.EventDestination event_destination = 1 [(buf.validate.field).required = true];
+  EventSubscription event_subscription = 2 [(buf.validate.field).required = true];
+}
+
+message CreateEventSubscriptionResponse {
+  EventSubscription event_subscription = 2;
+}
+
+message ReadEventSubscriptionRequest {
+  Resource.EventSubscription resource_id = 1 [(buf.validate.field).required = true];
+}
+
+message ReadEventSubscriptionResponse {
+  EventSubscription event_subscription = 1;
+}
+
+message UpdateEventSubscriptionRequest {
+  EventSubscription event_subscription = 1 [(buf.validate.field).required = true];
+}
+
+message UpdateEventSubscriptionResponse {
+  EventSubscription event_subscription = 1;
+}
+
+message DeleteEventSubscriptionRequest {
+  Resource.EventSubscription resource_id = 1 [(buf.validate.field).required = true];
+}
+
+message DeleteEventSubscriptionResponse {}
+
+message ListEventSubscriptionsRequest {
+  Resource.EventDestination event_destination_id = 1;
+}
+
+message ListEventSubscriptionsResponse {
+  repeated EventSubscription event_subscriptions = 1;
+}
+
 service CerbosHubProvisioningService {
   rpc ListOrganizations(ListOrganizationsRequest) returns (ListOrganizationsResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
@@ -331,4 +471,22 @@ service CerbosHubProvisioningService {
   }
   rpc UpdateStore(UpdateStoreRequest) returns (UpdateStoreResponse) {}
   rpc DeleteStore(DeleteStoreRequest) returns (DeleteStoreResponse) {}
+  rpc ListEventDestinations(ListEventDestinationsRequest) returns (ListEventDestinationsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc CreateEventDestination(CreateEventDestinationRequest) returns (CreateEventDestinationResponse) {}
+  rpc ReadEventDestination(ReadEventDestinationRequest) returns (ReadEventDestinationResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc UpdateEventDestination(UpdateEventDestinationRequest) returns (UpdateEventDestinationResponse) {}
+  rpc DeleteEventDestination(DeleteEventDestinationRequest) returns (DeleteEventDestinationResponse) {}
+  rpc ListEventSubscriptions(ListEventSubscriptionsRequest) returns (ListEventSubscriptionsResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc CreateEventSubscription(CreateEventSubscriptionRequest) returns (CreateEventSubscriptionResponse) {}
+  rpc ReadEventSubscription(ReadEventSubscriptionRequest) returns (ReadEventSubscriptionResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc UpdateEventSubscription(UpdateEventSubscriptionRequest) returns (UpdateEventSubscriptionResponse) {}
+  rpc DeleteEventSubscription(DeleteEventSubscriptionRequest) returns (DeleteEventSubscriptionResponse) {}
 }

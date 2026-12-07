@@ -36,6 +36,16 @@ type Client interface {
 	ReadDeployment(context.Context, *provisionv1.Resource_Deployment) (*provisionv1.Deployment, error)
 	UpdateDeployment(context.Context, *provisionv1.Resource_Deployment, string, []*provisionv1.DeploymentReleaseCondition) (*provisionv1.Deployment, error)
 	DeleteDeployment(context.Context, *provisionv1.Resource_Deployment) error
+	ListEventDestinations(context.Context, *provisionv1.Resource_Organization) ([]*provisionv1.EventDestination, error)
+	CreateEventDestination(context.Context, *provisionv1.Resource_Organization, *provisionv1.EventDestination) (*provisionv1.EventDestination, error)
+	ReadEventDestination(context.Context, *provisionv1.Resource_EventDestination) (*provisionv1.EventDestination, error)
+	UpdateEventDestination(context.Context, *provisionv1.EventDestination) (*provisionv1.EventDestination, error)
+	DeleteEventDestination(context.Context, *provisionv1.Resource_EventDestination) error
+	ListEventSubscriptions(context.Context, *provisionv1.Resource_EventDestination) ([]*provisionv1.EventSubscription, error)
+	CreateEventSubscription(context.Context, *provisionv1.Resource_EventDestination, *provisionv1.EventSubscription) (*provisionv1.EventSubscription, error)
+	ReadEventSubscription(context.Context, *provisionv1.Resource_EventSubscription) (*provisionv1.EventSubscription, error)
+	UpdateEventSubscription(context.Context, *provisionv1.EventSubscription) (*provisionv1.EventSubscription, error)
+	DeleteEventSubscription(context.Context, *provisionv1.Resource_EventSubscription) error
 }
 
 type clientImpl struct {
@@ -219,6 +229,96 @@ func (c *clientImpl) DeleteDeployment(ctx context.Context, deployment *provision
 	}
 
 	return nil
+}
+
+func (c *clientImpl) CreateEventDestination(ctx context.Context, organization *provisionv1.Resource_Organization, eventDestination *provisionv1.EventDestination) (*provisionv1.EventDestination, error) {
+	resp, err := c.rpcClient.CreateEventDestination(ctx, connect.NewRequest(&provisionv1.CreateEventDestinationRequest{Organization: organization, EventDestination: eventDestination}))
+	if err != nil {
+		return nil, handleError(err)
+	}
+
+	return resp.Msg.GetEventDestination(), nil
+}
+
+func (c *clientImpl) DeleteEventDestination(ctx context.Context, eventDestination *provisionv1.Resource_EventDestination) error {
+	_, err := c.rpcClient.DeleteEventDestination(ctx, connect.NewRequest(&provisionv1.DeleteEventDestinationRequest{ResourceId: eventDestination}))
+	if err != nil {
+		return handleError(err)
+	}
+
+	return nil
+}
+
+func (c *clientImpl) ListEventDestinations(ctx context.Context, organization *provisionv1.Resource_Organization) ([]*provisionv1.EventDestination, error) {
+	resp, err := c.rpcClient.ListEventDestinations(ctx, connect.NewRequest(&provisionv1.ListEventDestinationsRequest{OrganizationId: organization}))
+	if err != nil {
+		return nil, handleError(err)
+	}
+
+	return resp.Msg.GetEventDestinations(), nil
+}
+
+func (c *clientImpl) ReadEventDestination(ctx context.Context, eventDestination *provisionv1.Resource_EventDestination) (*provisionv1.EventDestination, error) {
+	resp, err := c.rpcClient.ReadEventDestination(ctx, connect.NewRequest(&provisionv1.ReadEventDestinationRequest{ResourceId: eventDestination}))
+	if err != nil {
+		return nil, handleError(err)
+	}
+
+	return resp.Msg.GetEventDestination(), nil
+}
+
+func (c *clientImpl) UpdateEventDestination(ctx context.Context, eventDestination *provisionv1.EventDestination) (*provisionv1.EventDestination, error) {
+	resp, err := c.rpcClient.UpdateEventDestination(ctx, connect.NewRequest(&provisionv1.UpdateEventDestinationRequest{EventDestination: eventDestination}))
+	if err != nil {
+		return nil, handleError(err)
+	}
+
+	return resp.Msg.GetEventDestination(), nil
+}
+
+func (c *clientImpl) CreateEventSubscription(ctx context.Context, destination *provisionv1.Resource_EventDestination, eventSubscription *provisionv1.EventSubscription) (*provisionv1.EventSubscription, error) {
+	resp, err := c.rpcClient.CreateEventSubscription(ctx, connect.NewRequest(&provisionv1.CreateEventSubscriptionRequest{EventDestination: destination, EventSubscription: eventSubscription}))
+	if err != nil {
+		return nil, handleError(err)
+	}
+
+	return resp.Msg.GetEventSubscription(), nil
+}
+
+func (c *clientImpl) DeleteEventSubscription(ctx context.Context, eventSubscription *provisionv1.Resource_EventSubscription) error {
+	_, err := c.rpcClient.DeleteEventSubscription(ctx, connect.NewRequest(&provisionv1.DeleteEventSubscriptionRequest{ResourceId: eventSubscription}))
+	if err != nil {
+		return handleError(err)
+	}
+
+	return nil
+}
+
+func (c *clientImpl) ListEventSubscriptions(ctx context.Context, destination *provisionv1.Resource_EventDestination) ([]*provisionv1.EventSubscription, error) {
+	resp, err := c.rpcClient.ListEventSubscriptions(ctx, connect.NewRequest(&provisionv1.ListEventSubscriptionsRequest{EventDestinationId: destination}))
+	if err != nil {
+		return nil, handleError(err)
+	}
+
+	return resp.Msg.GetEventSubscriptions(), nil
+}
+
+func (c *clientImpl) ReadEventSubscription(ctx context.Context, eventSubscription *provisionv1.Resource_EventSubscription) (*provisionv1.EventSubscription, error) {
+	resp, err := c.rpcClient.ReadEventSubscription(ctx, connect.NewRequest(&provisionv1.ReadEventSubscriptionRequest{ResourceId: eventSubscription}))
+	if err != nil {
+		return nil, handleError(err)
+	}
+
+	return resp.Msg.GetEventSubscription(), nil
+}
+
+func (c *clientImpl) UpdateEventSubscription(ctx context.Context, eventSubscription *provisionv1.EventSubscription) (*provisionv1.EventSubscription, error) {
+	resp, err := c.rpcClient.UpdateEventSubscription(ctx, connect.NewRequest(&provisionv1.UpdateEventSubscriptionRequest{EventSubscription: eventSubscription}))
+	if err != nil {
+		return nil, handleError(err)
+	}
+
+	return resp.Msg.GetEventSubscription(), nil
 }
 
 type ErrorCause int

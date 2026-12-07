@@ -72,6 +72,107 @@ func (DeploymentReleaseCondition_Kind) EnumDescriptor() ([]byte, []int) {
 	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{6, 0}
 }
 
+type EventDestination_WebHook_PayloadFormat int32
+
+const (
+	EventDestination_WebHook_PAYLOAD_FORMAT_UNSPECIFIED EventDestination_WebHook_PayloadFormat = 0
+	EventDestination_WebHook_PAYLOAD_FORMAT_JSON        EventDestination_WebHook_PayloadFormat = 1
+	EventDestination_WebHook_PAYLOAD_FORMAT_SLACK       EventDestination_WebHook_PayloadFormat = 2
+)
+
+// Enum value maps for EventDestination_WebHook_PayloadFormat.
+var (
+	EventDestination_WebHook_PayloadFormat_name = map[int32]string{
+		0: "PAYLOAD_FORMAT_UNSPECIFIED",
+		1: "PAYLOAD_FORMAT_JSON",
+		2: "PAYLOAD_FORMAT_SLACK",
+	}
+	EventDestination_WebHook_PayloadFormat_value = map[string]int32{
+		"PAYLOAD_FORMAT_UNSPECIFIED": 0,
+		"PAYLOAD_FORMAT_JSON":        1,
+		"PAYLOAD_FORMAT_SLACK":       2,
+	}
+)
+
+func (x EventDestination_WebHook_PayloadFormat) Enum() *EventDestination_WebHook_PayloadFormat {
+	p := new(EventDestination_WebHook_PayloadFormat)
+	*p = x
+	return p
+}
+
+func (x EventDestination_WebHook_PayloadFormat) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EventDestination_WebHook_PayloadFormat) Descriptor() protoreflect.EnumDescriptor {
+	return file_cerbos_cloud_provision_v1_provision_proto_enumTypes[1].Descriptor()
+}
+
+func (EventDestination_WebHook_PayloadFormat) Type() protoreflect.EnumType {
+	return &file_cerbos_cloud_provision_v1_provision_proto_enumTypes[1]
+}
+
+func (x EventDestination_WebHook_PayloadFormat) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use EventDestination_WebHook_PayloadFormat.Descriptor instead.
+func (EventDestination_WebHook_PayloadFormat) EnumDescriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{8, 0, 0}
+}
+
+type EventSubscription_Kind int32
+
+const (
+	EventSubscription_KIND_UNSPECIFIED      EventSubscription_Kind = 0
+	EventSubscription_KIND_ALL              EventSubscription_Kind = 1
+	EventSubscription_KIND_BUILD_FINISHED   EventSubscription_Kind = 2
+	EventSubscription_KIND_BUNDLE_PUBLISHED EventSubscription_Kind = 3
+)
+
+// Enum value maps for EventSubscription_Kind.
+var (
+	EventSubscription_Kind_name = map[int32]string{
+		0: "KIND_UNSPECIFIED",
+		1: "KIND_ALL",
+		2: "KIND_BUILD_FINISHED",
+		3: "KIND_BUNDLE_PUBLISHED",
+	}
+	EventSubscription_Kind_value = map[string]int32{
+		"KIND_UNSPECIFIED":      0,
+		"KIND_ALL":              1,
+		"KIND_BUILD_FINISHED":   2,
+		"KIND_BUNDLE_PUBLISHED": 3,
+	}
+)
+
+func (x EventSubscription_Kind) Enum() *EventSubscription_Kind {
+	p := new(EventSubscription_Kind)
+	*p = x
+	return p
+}
+
+func (x EventSubscription_Kind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EventSubscription_Kind) Descriptor() protoreflect.EnumDescriptor {
+	return file_cerbos_cloud_provision_v1_provision_proto_enumTypes[2].Descriptor()
+}
+
+func (EventSubscription_Kind) Type() protoreflect.EnumType {
+	return &file_cerbos_cloud_provision_v1_provision_proto_enumTypes[2]
+}
+
+func (x EventSubscription_Kind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use EventSubscription_Kind.Descriptor instead.
+func (EventSubscription_Kind) EnumDescriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{9, 0}
+}
+
 type Resource struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Kind:
@@ -81,6 +182,8 @@ type Resource struct {
 	//	*Resource_Playground_
 	//	*Resource_Store_
 	//	*Resource_Deployment_
+	//	*Resource_EventDestination_
+	//	*Resource_EventSubscription_
 	Kind          isResource_Kind `protobuf_oneof:"kind"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -168,6 +271,24 @@ func (x *Resource) GetDeployment() *Resource_Deployment {
 	return nil
 }
 
+func (x *Resource) GetEventDestination() *Resource_EventDestination {
+	if x != nil {
+		if x, ok := x.Kind.(*Resource_EventDestination_); ok {
+			return x.EventDestination
+		}
+	}
+	return nil
+}
+
+func (x *Resource) GetEventSubscription() *Resource_EventSubscription {
+	if x != nil {
+		if x, ok := x.Kind.(*Resource_EventSubscription_); ok {
+			return x.EventSubscription
+		}
+	}
+	return nil
+}
+
 type isResource_Kind interface {
 	isResource_Kind()
 }
@@ -192,6 +313,14 @@ type Resource_Deployment_ struct {
 	Deployment *Resource_Deployment `protobuf:"bytes,5,opt,name=deployment,proto3,oneof"`
 }
 
+type Resource_EventDestination_ struct {
+	EventDestination *Resource_EventDestination `protobuf:"bytes,6,opt,name=event_destination,json=eventDestination,proto3,oneof"`
+}
+
+type Resource_EventSubscription_ struct {
+	EventSubscription *Resource_EventSubscription `protobuf:"bytes,7,opt,name=event_subscription,json=eventSubscription,proto3,oneof"`
+}
+
 func (*Resource_Organization_) isResource_Kind() {}
 
 func (*Resource_Workspace_) isResource_Kind() {}
@@ -201,6 +330,10 @@ func (*Resource_Playground_) isResource_Kind() {}
 func (*Resource_Store_) isResource_Kind() {}
 
 func (*Resource_Deployment_) isResource_Kind() {}
+
+func (*Resource_EventDestination_) isResource_Kind() {}
+
+func (*Resource_EventSubscription_) isResource_Kind() {}
 
 type Organization struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -708,6 +841,148 @@ func (x *DeploymentSignOffConfiguration) GetNumRequired() uint32 {
 	return 0
 }
 
+type EventDestination struct {
+	state      protoimpl.MessageState     `protogen:"open.v1"`
+	ResourceId *Resource_EventDestination `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	Name       string                     `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Types that are valid to be assigned to Destination:
+	//
+	//	*EventDestination_Webhook
+	Destination   isEventDestination_Destination `protobuf_oneof:"destination"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EventDestination) Reset() {
+	*x = EventDestination{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EventDestination) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EventDestination) ProtoMessage() {}
+
+func (x *EventDestination) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EventDestination.ProtoReflect.Descriptor instead.
+func (*EventDestination) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *EventDestination) GetResourceId() *Resource_EventDestination {
+	if x != nil {
+		return x.ResourceId
+	}
+	return nil
+}
+
+func (x *EventDestination) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *EventDestination) GetDestination() isEventDestination_Destination {
+	if x != nil {
+		return x.Destination
+	}
+	return nil
+}
+
+func (x *EventDestination) GetWebhook() *EventDestination_WebHook {
+	if x != nil {
+		if x, ok := x.Destination.(*EventDestination_Webhook); ok {
+			return x.Webhook
+		}
+	}
+	return nil
+}
+
+type isEventDestination_Destination interface {
+	isEventDestination_Destination()
+}
+
+type EventDestination_Webhook struct {
+	Webhook *EventDestination_WebHook `protobuf:"bytes,3,opt,name=webhook,proto3,oneof"`
+}
+
+func (*EventDestination_Webhook) isEventDestination_Destination() {}
+
+type EventSubscription struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	ResourceId    *Resource_EventSubscription `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	Kind          EventSubscription_Kind      `protobuf:"varint,2,opt,name=kind,proto3,enum=cerbos.cloud.provision.v1.EventSubscription_Kind" json:"kind,omitempty"`
+	Filters       []*EventSubscription_Filter `protobuf:"bytes,3,rep,name=filters,proto3" json:"filters,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EventSubscription) Reset() {
+	*x = EventSubscription{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EventSubscription) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EventSubscription) ProtoMessage() {}
+
+func (x *EventSubscription) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EventSubscription.ProtoReflect.Descriptor instead.
+func (*EventSubscription) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *EventSubscription) GetResourceId() *Resource_EventSubscription {
+	if x != nil {
+		return x.ResourceId
+	}
+	return nil
+}
+
+func (x *EventSubscription) GetKind() EventSubscription_Kind {
+	if x != nil {
+		return x.Kind
+	}
+	return EventSubscription_KIND_UNSPECIFIED
+}
+
+func (x *EventSubscription) GetFilters() []*EventSubscription_Filter {
+	if x != nil {
+		return x.Filters
+	}
+	return nil
+}
+
 type ListOrganizationsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -716,7 +991,7 @@ type ListOrganizationsRequest struct {
 
 func (x *ListOrganizationsRequest) Reset() {
 	*x = ListOrganizationsRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[8]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -728,7 +1003,7 @@ func (x *ListOrganizationsRequest) String() string {
 func (*ListOrganizationsRequest) ProtoMessage() {}
 
 func (x *ListOrganizationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[8]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -741,7 +1016,7 @@ func (x *ListOrganizationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOrganizationsRequest.ProtoReflect.Descriptor instead.
 func (*ListOrganizationsRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{8}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{10}
 }
 
 type ListOrganizationsResponse struct {
@@ -753,7 +1028,7 @@ type ListOrganizationsResponse struct {
 
 func (x *ListOrganizationsResponse) Reset() {
 	*x = ListOrganizationsResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[9]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -765,7 +1040,7 @@ func (x *ListOrganizationsResponse) String() string {
 func (*ListOrganizationsResponse) ProtoMessage() {}
 
 func (x *ListOrganizationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[9]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -778,7 +1053,7 @@ func (x *ListOrganizationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOrganizationsResponse.ProtoReflect.Descriptor instead.
 func (*ListOrganizationsResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{9}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListOrganizationsResponse) GetOrganizations() []*Organization {
@@ -797,7 +1072,7 @@ type ReadOrganizationRequest struct {
 
 func (x *ReadOrganizationRequest) Reset() {
 	*x = ReadOrganizationRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[10]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -809,7 +1084,7 @@ func (x *ReadOrganizationRequest) String() string {
 func (*ReadOrganizationRequest) ProtoMessage() {}
 
 func (x *ReadOrganizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[10]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -822,7 +1097,7 @@ func (x *ReadOrganizationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadOrganizationRequest.ProtoReflect.Descriptor instead.
 func (*ReadOrganizationRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{10}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ReadOrganizationRequest) GetResourceId() *Resource_Organization {
@@ -841,7 +1116,7 @@ type ReadOrganizationResponse struct {
 
 func (x *ReadOrganizationResponse) Reset() {
 	*x = ReadOrganizationResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[11]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -853,7 +1128,7 @@ func (x *ReadOrganizationResponse) String() string {
 func (*ReadOrganizationResponse) ProtoMessage() {}
 
 func (x *ReadOrganizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[11]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -866,7 +1141,7 @@ func (x *ReadOrganizationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadOrganizationResponse.ProtoReflect.Descriptor instead.
 func (*ReadOrganizationResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{11}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ReadOrganizationResponse) GetOrganization() *Organization {
@@ -886,7 +1161,7 @@ type UpdateOrganizationRequest struct {
 
 func (x *UpdateOrganizationRequest) Reset() {
 	*x = UpdateOrganizationRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[12]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -898,7 +1173,7 @@ func (x *UpdateOrganizationRequest) String() string {
 func (*UpdateOrganizationRequest) ProtoMessage() {}
 
 func (x *UpdateOrganizationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[12]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -911,7 +1186,7 @@ func (x *UpdateOrganizationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateOrganizationRequest.ProtoReflect.Descriptor instead.
 func (*UpdateOrganizationRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{12}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *UpdateOrganizationRequest) GetResourceId() *Resource_Organization {
@@ -937,7 +1212,7 @@ type UpdateOrganizationResponse struct {
 
 func (x *UpdateOrganizationResponse) Reset() {
 	*x = UpdateOrganizationResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[13]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -949,7 +1224,7 @@ func (x *UpdateOrganizationResponse) String() string {
 func (*UpdateOrganizationResponse) ProtoMessage() {}
 
 func (x *UpdateOrganizationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[13]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -962,7 +1237,7 @@ func (x *UpdateOrganizationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateOrganizationResponse.ProtoReflect.Descriptor instead.
 func (*UpdateOrganizationResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{13}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *UpdateOrganizationResponse) GetOrganization() *Organization {
@@ -981,7 +1256,7 @@ type ListWorkspacesRequest struct {
 
 func (x *ListWorkspacesRequest) Reset() {
 	*x = ListWorkspacesRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[14]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -993,7 +1268,7 @@ func (x *ListWorkspacesRequest) String() string {
 func (*ListWorkspacesRequest) ProtoMessage() {}
 
 func (x *ListWorkspacesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[14]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1006,7 +1281,7 @@ func (x *ListWorkspacesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWorkspacesRequest.ProtoReflect.Descriptor instead.
 func (*ListWorkspacesRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{14}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListWorkspacesRequest) GetOrganization() *Resource_Organization {
@@ -1025,7 +1300,7 @@ type ListWorkspacesResponse struct {
 
 func (x *ListWorkspacesResponse) Reset() {
 	*x = ListWorkspacesResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[15]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1037,7 +1312,7 @@ func (x *ListWorkspacesResponse) String() string {
 func (*ListWorkspacesResponse) ProtoMessage() {}
 
 func (x *ListWorkspacesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[15]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1050,7 +1325,7 @@ func (x *ListWorkspacesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWorkspacesResponse.ProtoReflect.Descriptor instead.
 func (*ListWorkspacesResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{15}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ListWorkspacesResponse) GetWorkspaces() []*Workspace {
@@ -1070,7 +1345,7 @@ type CreateWorkspaceRequest struct {
 
 func (x *CreateWorkspaceRequest) Reset() {
 	*x = CreateWorkspaceRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[16]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1082,7 +1357,7 @@ func (x *CreateWorkspaceRequest) String() string {
 func (*CreateWorkspaceRequest) ProtoMessage() {}
 
 func (x *CreateWorkspaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[16]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1095,7 +1370,7 @@ func (x *CreateWorkspaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateWorkspaceRequest.ProtoReflect.Descriptor instead.
 func (*CreateWorkspaceRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{16}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *CreateWorkspaceRequest) GetOrganization() *Resource_Organization {
@@ -1121,7 +1396,7 @@ type CreateWorkspaceResponse struct {
 
 func (x *CreateWorkspaceResponse) Reset() {
 	*x = CreateWorkspaceResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[17]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1133,7 +1408,7 @@ func (x *CreateWorkspaceResponse) String() string {
 func (*CreateWorkspaceResponse) ProtoMessage() {}
 
 func (x *CreateWorkspaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[17]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1146,7 +1421,7 @@ func (x *CreateWorkspaceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateWorkspaceResponse.ProtoReflect.Descriptor instead.
 func (*CreateWorkspaceResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{17}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CreateWorkspaceResponse) GetWorkspace() *Workspace {
@@ -1165,7 +1440,7 @@ type ReadWorkspaceRequest struct {
 
 func (x *ReadWorkspaceRequest) Reset() {
 	*x = ReadWorkspaceRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[18]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1177,7 +1452,7 @@ func (x *ReadWorkspaceRequest) String() string {
 func (*ReadWorkspaceRequest) ProtoMessage() {}
 
 func (x *ReadWorkspaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[18]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1190,7 +1465,7 @@ func (x *ReadWorkspaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadWorkspaceRequest.ProtoReflect.Descriptor instead.
 func (*ReadWorkspaceRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{18}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ReadWorkspaceRequest) GetResourceId() *Resource_Workspace {
@@ -1209,7 +1484,7 @@ type ReadWorkspaceResponse struct {
 
 func (x *ReadWorkspaceResponse) Reset() {
 	*x = ReadWorkspaceResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[19]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1221,7 +1496,7 @@ func (x *ReadWorkspaceResponse) String() string {
 func (*ReadWorkspaceResponse) ProtoMessage() {}
 
 func (x *ReadWorkspaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[19]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1234,7 +1509,7 @@ func (x *ReadWorkspaceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadWorkspaceResponse.ProtoReflect.Descriptor instead.
 func (*ReadWorkspaceResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{19}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ReadWorkspaceResponse) GetWorkspace() *Workspace {
@@ -1254,7 +1529,7 @@ type UpdateWorkspaceRequest struct {
 
 func (x *UpdateWorkspaceRequest) Reset() {
 	*x = UpdateWorkspaceRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[20]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1266,7 +1541,7 @@ func (x *UpdateWorkspaceRequest) String() string {
 func (*UpdateWorkspaceRequest) ProtoMessage() {}
 
 func (x *UpdateWorkspaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[20]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1279,7 +1554,7 @@ func (x *UpdateWorkspaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateWorkspaceRequest.ProtoReflect.Descriptor instead.
 func (*UpdateWorkspaceRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{20}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *UpdateWorkspaceRequest) GetResourceId() *Resource_Workspace {
@@ -1305,7 +1580,7 @@ type UpdateWorkspaceResponse struct {
 
 func (x *UpdateWorkspaceResponse) Reset() {
 	*x = UpdateWorkspaceResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[21]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1317,7 +1592,7 @@ func (x *UpdateWorkspaceResponse) String() string {
 func (*UpdateWorkspaceResponse) ProtoMessage() {}
 
 func (x *UpdateWorkspaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[21]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1330,7 +1605,7 @@ func (x *UpdateWorkspaceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateWorkspaceResponse.ProtoReflect.Descriptor instead.
 func (*UpdateWorkspaceResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{21}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *UpdateWorkspaceResponse) GetWorkspace() *Workspace {
@@ -1349,7 +1624,7 @@ type DeleteWorkspaceRequest struct {
 
 func (x *DeleteWorkspaceRequest) Reset() {
 	*x = DeleteWorkspaceRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[22]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1361,7 +1636,7 @@ func (x *DeleteWorkspaceRequest) String() string {
 func (*DeleteWorkspaceRequest) ProtoMessage() {}
 
 func (x *DeleteWorkspaceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[22]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1374,7 +1649,7 @@ func (x *DeleteWorkspaceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWorkspaceRequest.ProtoReflect.Descriptor instead.
 func (*DeleteWorkspaceRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{22}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *DeleteWorkspaceRequest) GetResourceId() *Resource_Workspace {
@@ -1392,7 +1667,7 @@ type DeleteWorkspaceResponse struct {
 
 func (x *DeleteWorkspaceResponse) Reset() {
 	*x = DeleteWorkspaceResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[23]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1404,7 +1679,7 @@ func (x *DeleteWorkspaceResponse) String() string {
 func (*DeleteWorkspaceResponse) ProtoMessage() {}
 
 func (x *DeleteWorkspaceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[23]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1417,7 +1692,7 @@ func (x *DeleteWorkspaceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteWorkspaceResponse.ProtoReflect.Descriptor instead.
 func (*DeleteWorkspaceResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{23}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{25}
 }
 
 type ListStoresRequest struct {
@@ -1429,7 +1704,7 @@ type ListStoresRequest struct {
 
 func (x *ListStoresRequest) Reset() {
 	*x = ListStoresRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[24]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1441,7 +1716,7 @@ func (x *ListStoresRequest) String() string {
 func (*ListStoresRequest) ProtoMessage() {}
 
 func (x *ListStoresRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[24]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1454,7 +1729,7 @@ func (x *ListStoresRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStoresRequest.ProtoReflect.Descriptor instead.
 func (*ListStoresRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{24}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ListStoresRequest) GetWorkspace() *Resource_Workspace {
@@ -1473,7 +1748,7 @@ type ListStoresResponse struct {
 
 func (x *ListStoresResponse) Reset() {
 	*x = ListStoresResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[25]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1485,7 +1760,7 @@ func (x *ListStoresResponse) String() string {
 func (*ListStoresResponse) ProtoMessage() {}
 
 func (x *ListStoresResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[25]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1498,7 +1773,7 @@ func (x *ListStoresResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListStoresResponse.ProtoReflect.Descriptor instead.
 func (*ListStoresResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{25}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ListStoresResponse) GetStores() []*Store {
@@ -1518,7 +1793,7 @@ type CreateStoreRequest struct {
 
 func (x *CreateStoreRequest) Reset() {
 	*x = CreateStoreRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[26]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1530,7 +1805,7 @@ func (x *CreateStoreRequest) String() string {
 func (*CreateStoreRequest) ProtoMessage() {}
 
 func (x *CreateStoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[26]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1543,7 +1818,7 @@ func (x *CreateStoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateStoreRequest.ProtoReflect.Descriptor instead.
 func (*CreateStoreRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{26}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *CreateStoreRequest) GetWorkspace() *Resource_Workspace {
@@ -1569,7 +1844,7 @@ type CreateStoreResponse struct {
 
 func (x *CreateStoreResponse) Reset() {
 	*x = CreateStoreResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[27]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1581,7 +1856,7 @@ func (x *CreateStoreResponse) String() string {
 func (*CreateStoreResponse) ProtoMessage() {}
 
 func (x *CreateStoreResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[27]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1594,7 +1869,7 @@ func (x *CreateStoreResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateStoreResponse.ProtoReflect.Descriptor instead.
 func (*CreateStoreResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{27}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *CreateStoreResponse) GetStore() *Store {
@@ -1617,7 +1892,7 @@ type SetStoreGitConnectionRequest struct {
 
 func (x *SetStoreGitConnectionRequest) Reset() {
 	*x = SetStoreGitConnectionRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[28]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1629,7 +1904,7 @@ func (x *SetStoreGitConnectionRequest) String() string {
 func (*SetStoreGitConnectionRequest) ProtoMessage() {}
 
 func (x *SetStoreGitConnectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[28]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1642,7 +1917,7 @@ func (x *SetStoreGitConnectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetStoreGitConnectionRequest.ProtoReflect.Descriptor instead.
 func (*SetStoreGitConnectionRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{28}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *SetStoreGitConnectionRequest) GetStore() *Resource_Store {
@@ -1686,7 +1961,7 @@ type SetStoreGitConnectionResponse struct {
 
 func (x *SetStoreGitConnectionResponse) Reset() {
 	*x = SetStoreGitConnectionResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[29]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1698,7 +1973,7 @@ func (x *SetStoreGitConnectionResponse) String() string {
 func (*SetStoreGitConnectionResponse) ProtoMessage() {}
 
 func (x *SetStoreGitConnectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[29]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1711,7 +1986,7 @@ func (x *SetStoreGitConnectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetStoreGitConnectionResponse.ProtoReflect.Descriptor instead.
 func (*SetStoreGitConnectionResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{29}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{31}
 }
 
 type ReadStoreRequest struct {
@@ -1723,7 +1998,7 @@ type ReadStoreRequest struct {
 
 func (x *ReadStoreRequest) Reset() {
 	*x = ReadStoreRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[30]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1735,7 +2010,7 @@ func (x *ReadStoreRequest) String() string {
 func (*ReadStoreRequest) ProtoMessage() {}
 
 func (x *ReadStoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[30]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1748,7 +2023,7 @@ func (x *ReadStoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadStoreRequest.ProtoReflect.Descriptor instead.
 func (*ReadStoreRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{30}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ReadStoreRequest) GetResourceId() *Resource_Store {
@@ -1767,7 +2042,7 @@ type ReadStoreResponse struct {
 
 func (x *ReadStoreResponse) Reset() {
 	*x = ReadStoreResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[31]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1779,7 +2054,7 @@ func (x *ReadStoreResponse) String() string {
 func (*ReadStoreResponse) ProtoMessage() {}
 
 func (x *ReadStoreResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[31]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1792,7 +2067,7 @@ func (x *ReadStoreResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadStoreResponse.ProtoReflect.Descriptor instead.
 func (*ReadStoreResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{31}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ReadStoreResponse) GetStore() *Store {
@@ -1812,7 +2087,7 @@ type UpdateStoreRequest struct {
 
 func (x *UpdateStoreRequest) Reset() {
 	*x = UpdateStoreRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[32]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1824,7 +2099,7 @@ func (x *UpdateStoreRequest) String() string {
 func (*UpdateStoreRequest) ProtoMessage() {}
 
 func (x *UpdateStoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[32]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1837,7 +2112,7 @@ func (x *UpdateStoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateStoreRequest.ProtoReflect.Descriptor instead.
 func (*UpdateStoreRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{32}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *UpdateStoreRequest) GetResourceId() *Resource_Store {
@@ -1863,7 +2138,7 @@ type UpdateStoreResponse struct {
 
 func (x *UpdateStoreResponse) Reset() {
 	*x = UpdateStoreResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[33]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1875,7 +2150,7 @@ func (x *UpdateStoreResponse) String() string {
 func (*UpdateStoreResponse) ProtoMessage() {}
 
 func (x *UpdateStoreResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[33]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1888,7 +2163,7 @@ func (x *UpdateStoreResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateStoreResponse.ProtoReflect.Descriptor instead.
 func (*UpdateStoreResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{33}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *UpdateStoreResponse) GetStore() *Store {
@@ -1907,7 +2182,7 @@ type DeleteStoreRequest struct {
 
 func (x *DeleteStoreRequest) Reset() {
 	*x = DeleteStoreRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[34]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1919,7 +2194,7 @@ func (x *DeleteStoreRequest) String() string {
 func (*DeleteStoreRequest) ProtoMessage() {}
 
 func (x *DeleteStoreRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[34]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1932,7 +2207,7 @@ func (x *DeleteStoreRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteStoreRequest.ProtoReflect.Descriptor instead.
 func (*DeleteStoreRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{34}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *DeleteStoreRequest) GetResourceId() *Resource_Store {
@@ -1950,7 +2225,7 @@ type DeleteStoreResponse struct {
 
 func (x *DeleteStoreResponse) Reset() {
 	*x = DeleteStoreResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[35]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1962,7 +2237,7 @@ func (x *DeleteStoreResponse) String() string {
 func (*DeleteStoreResponse) ProtoMessage() {}
 
 func (x *DeleteStoreResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[35]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1975,7 +2250,7 @@ func (x *DeleteStoreResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteStoreResponse.ProtoReflect.Descriptor instead.
 func (*DeleteStoreResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{35}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{37}
 }
 
 type ListDeploymentsRequest struct {
@@ -1987,7 +2262,7 @@ type ListDeploymentsRequest struct {
 
 func (x *ListDeploymentsRequest) Reset() {
 	*x = ListDeploymentsRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[36]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1999,7 +2274,7 @@ func (x *ListDeploymentsRequest) String() string {
 func (*ListDeploymentsRequest) ProtoMessage() {}
 
 func (x *ListDeploymentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[36]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2012,7 +2287,7 @@ func (x *ListDeploymentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeploymentsRequest.ProtoReflect.Descriptor instead.
 func (*ListDeploymentsRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{36}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ListDeploymentsRequest) GetWorkspace() *Resource_Workspace {
@@ -2031,7 +2306,7 @@ type ListDeploymentsResponse struct {
 
 func (x *ListDeploymentsResponse) Reset() {
 	*x = ListDeploymentsResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[37]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2043,7 +2318,7 @@ func (x *ListDeploymentsResponse) String() string {
 func (*ListDeploymentsResponse) ProtoMessage() {}
 
 func (x *ListDeploymentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[37]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2056,7 +2331,7 @@ func (x *ListDeploymentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeploymentsResponse.ProtoReflect.Descriptor instead.
 func (*ListDeploymentsResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{37}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ListDeploymentsResponse) GetDeployments() []*Deployment {
@@ -2078,7 +2353,7 @@ type CreateDeploymentRequest struct {
 
 func (x *CreateDeploymentRequest) Reset() {
 	*x = CreateDeploymentRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[38]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2090,7 +2365,7 @@ func (x *CreateDeploymentRequest) String() string {
 func (*CreateDeploymentRequest) ProtoMessage() {}
 
 func (x *CreateDeploymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[38]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2103,7 +2378,7 @@ func (x *CreateDeploymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDeploymentRequest.ProtoReflect.Descriptor instead.
 func (*CreateDeploymentRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{38}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *CreateDeploymentRequest) GetWorkspace() *Resource_Workspace {
@@ -2143,7 +2418,7 @@ type CreateDeploymentResponse struct {
 
 func (x *CreateDeploymentResponse) Reset() {
 	*x = CreateDeploymentResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[39]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2155,7 +2430,7 @@ func (x *CreateDeploymentResponse) String() string {
 func (*CreateDeploymentResponse) ProtoMessage() {}
 
 func (x *CreateDeploymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[39]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2168,7 +2443,7 @@ func (x *CreateDeploymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDeploymentResponse.ProtoReflect.Descriptor instead.
 func (*CreateDeploymentResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{39}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *CreateDeploymentResponse) GetDeployment() *Deployment {
@@ -2187,7 +2462,7 @@ type ReadDeploymentRequest struct {
 
 func (x *ReadDeploymentRequest) Reset() {
 	*x = ReadDeploymentRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[40]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2199,7 +2474,7 @@ func (x *ReadDeploymentRequest) String() string {
 func (*ReadDeploymentRequest) ProtoMessage() {}
 
 func (x *ReadDeploymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[40]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2212,7 +2487,7 @@ func (x *ReadDeploymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadDeploymentRequest.ProtoReflect.Descriptor instead.
 func (*ReadDeploymentRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{40}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ReadDeploymentRequest) GetResourceId() *Resource_Deployment {
@@ -2231,7 +2506,7 @@ type ReadDeploymentResponse struct {
 
 func (x *ReadDeploymentResponse) Reset() {
 	*x = ReadDeploymentResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[41]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2243,7 +2518,7 @@ func (x *ReadDeploymentResponse) String() string {
 func (*ReadDeploymentResponse) ProtoMessage() {}
 
 func (x *ReadDeploymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[41]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2256,7 +2531,7 @@ func (x *ReadDeploymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadDeploymentResponse.ProtoReflect.Descriptor instead.
 func (*ReadDeploymentResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{41}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ReadDeploymentResponse) GetDeployment() *Deployment {
@@ -2277,7 +2552,7 @@ type UpdateDeploymentRequest struct {
 
 func (x *UpdateDeploymentRequest) Reset() {
 	*x = UpdateDeploymentRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[42]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2289,7 +2564,7 @@ func (x *UpdateDeploymentRequest) String() string {
 func (*UpdateDeploymentRequest) ProtoMessage() {}
 
 func (x *UpdateDeploymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[42]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2302,7 +2577,7 @@ func (x *UpdateDeploymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDeploymentRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDeploymentRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{42}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *UpdateDeploymentRequest) GetResourceId() *Resource_Deployment {
@@ -2335,7 +2610,7 @@ type UpdateDeploymentResponse struct {
 
 func (x *UpdateDeploymentResponse) Reset() {
 	*x = UpdateDeploymentResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[43]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2347,7 +2622,7 @@ func (x *UpdateDeploymentResponse) String() string {
 func (*UpdateDeploymentResponse) ProtoMessage() {}
 
 func (x *UpdateDeploymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[43]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2360,7 +2635,7 @@ func (x *UpdateDeploymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDeploymentResponse.ProtoReflect.Descriptor instead.
 func (*UpdateDeploymentResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{43}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *UpdateDeploymentResponse) GetDeployment() *Deployment {
@@ -2379,7 +2654,7 @@ type DeleteDeploymentRequest struct {
 
 func (x *DeleteDeploymentRequest) Reset() {
 	*x = DeleteDeploymentRequest{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[44]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2391,7 +2666,7 @@ func (x *DeleteDeploymentRequest) String() string {
 func (*DeleteDeploymentRequest) ProtoMessage() {}
 
 func (x *DeleteDeploymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[44]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2404,7 +2679,7 @@ func (x *DeleteDeploymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDeploymentRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDeploymentRequest) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{44}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *DeleteDeploymentRequest) GetResourceId() *Resource_Deployment {
@@ -2422,7 +2697,7 @@ type DeleteDeploymentResponse struct {
 
 func (x *DeleteDeploymentResponse) Reset() {
 	*x = DeleteDeploymentResponse{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[45]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2434,7 +2709,7 @@ func (x *DeleteDeploymentResponse) String() string {
 func (*DeleteDeploymentResponse) ProtoMessage() {}
 
 func (x *DeleteDeploymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[45]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2447,7 +2722,887 @@ func (x *DeleteDeploymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDeploymentResponse.ProtoReflect.Descriptor instead.
 func (*DeleteDeploymentResponse) Descriptor() ([]byte, []int) {
-	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{45}
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{47}
+}
+
+type CreateEventDestinationRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Organization     *Resource_Organization `protobuf:"bytes,1,opt,name=organization,proto3" json:"organization,omitempty"`
+	EventDestination *EventDestination      `protobuf:"bytes,2,opt,name=event_destination,json=eventDestination,proto3" json:"event_destination,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CreateEventDestinationRequest) Reset() {
+	*x = CreateEventDestinationRequest{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateEventDestinationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateEventDestinationRequest) ProtoMessage() {}
+
+func (x *CreateEventDestinationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateEventDestinationRequest.ProtoReflect.Descriptor instead.
+func (*CreateEventDestinationRequest) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *CreateEventDestinationRequest) GetOrganization() *Resource_Organization {
+	if x != nil {
+		return x.Organization
+	}
+	return nil
+}
+
+func (x *CreateEventDestinationRequest) GetEventDestination() *EventDestination {
+	if x != nil {
+		return x.EventDestination
+	}
+	return nil
+}
+
+type CreateEventDestinationResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	EventDestination *EventDestination      `protobuf:"bytes,2,opt,name=event_destination,json=eventDestination,proto3" json:"event_destination,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CreateEventDestinationResponse) Reset() {
+	*x = CreateEventDestinationResponse{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateEventDestinationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateEventDestinationResponse) ProtoMessage() {}
+
+func (x *CreateEventDestinationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateEventDestinationResponse.ProtoReflect.Descriptor instead.
+func (*CreateEventDestinationResponse) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *CreateEventDestinationResponse) GetEventDestination() *EventDestination {
+	if x != nil {
+		return x.EventDestination
+	}
+	return nil
+}
+
+type ReadEventDestinationRequest struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	ResourceId    *Resource_EventDestination `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadEventDestinationRequest) Reset() {
+	*x = ReadEventDestinationRequest{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadEventDestinationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadEventDestinationRequest) ProtoMessage() {}
+
+func (x *ReadEventDestinationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadEventDestinationRequest.ProtoReflect.Descriptor instead.
+func (*ReadEventDestinationRequest) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *ReadEventDestinationRequest) GetResourceId() *Resource_EventDestination {
+	if x != nil {
+		return x.ResourceId
+	}
+	return nil
+}
+
+type ReadEventDestinationResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	EventDestination *EventDestination      `protobuf:"bytes,1,opt,name=event_destination,json=eventDestination,proto3" json:"event_destination,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReadEventDestinationResponse) Reset() {
+	*x = ReadEventDestinationResponse{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadEventDestinationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadEventDestinationResponse) ProtoMessage() {}
+
+func (x *ReadEventDestinationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadEventDestinationResponse.ProtoReflect.Descriptor instead.
+func (*ReadEventDestinationResponse) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *ReadEventDestinationResponse) GetEventDestination() *EventDestination {
+	if x != nil {
+		return x.EventDestination
+	}
+	return nil
+}
+
+type UpdateEventDestinationRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	EventDestination *EventDestination      `protobuf:"bytes,1,opt,name=event_destination,json=eventDestination,proto3" json:"event_destination,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *UpdateEventDestinationRequest) Reset() {
+	*x = UpdateEventDestinationRequest{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateEventDestinationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateEventDestinationRequest) ProtoMessage() {}
+
+func (x *UpdateEventDestinationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateEventDestinationRequest.ProtoReflect.Descriptor instead.
+func (*UpdateEventDestinationRequest) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *UpdateEventDestinationRequest) GetEventDestination() *EventDestination {
+	if x != nil {
+		return x.EventDestination
+	}
+	return nil
+}
+
+type UpdateEventDestinationResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	EventDestination *EventDestination      `protobuf:"bytes,1,opt,name=event_destination,json=eventDestination,proto3" json:"event_destination,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *UpdateEventDestinationResponse) Reset() {
+	*x = UpdateEventDestinationResponse{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateEventDestinationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateEventDestinationResponse) ProtoMessage() {}
+
+func (x *UpdateEventDestinationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateEventDestinationResponse.ProtoReflect.Descriptor instead.
+func (*UpdateEventDestinationResponse) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *UpdateEventDestinationResponse) GetEventDestination() *EventDestination {
+	if x != nil {
+		return x.EventDestination
+	}
+	return nil
+}
+
+type DeleteEventDestinationRequest struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	ResourceId    *Resource_EventDestination `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteEventDestinationRequest) Reset() {
+	*x = DeleteEventDestinationRequest{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteEventDestinationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteEventDestinationRequest) ProtoMessage() {}
+
+func (x *DeleteEventDestinationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteEventDestinationRequest.ProtoReflect.Descriptor instead.
+func (*DeleteEventDestinationRequest) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *DeleteEventDestinationRequest) GetResourceId() *Resource_EventDestination {
+	if x != nil {
+		return x.ResourceId
+	}
+	return nil
+}
+
+type DeleteEventDestinationResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteEventDestinationResponse) Reset() {
+	*x = DeleteEventDestinationResponse{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteEventDestinationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteEventDestinationResponse) ProtoMessage() {}
+
+func (x *DeleteEventDestinationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteEventDestinationResponse.ProtoReflect.Descriptor instead.
+func (*DeleteEventDestinationResponse) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{55}
+}
+
+type ListEventDestinationsRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId *Resource_Organization `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListEventDestinationsRequest) Reset() {
+	*x = ListEventDestinationsRequest{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEventDestinationsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEventDestinationsRequest) ProtoMessage() {}
+
+func (x *ListEventDestinationsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEventDestinationsRequest.ProtoReflect.Descriptor instead.
+func (*ListEventDestinationsRequest) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *ListEventDestinationsRequest) GetOrganizationId() *Resource_Organization {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return nil
+}
+
+type ListEventDestinationsResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	EventDestinations []*EventDestination    `protobuf:"bytes,1,rep,name=event_destinations,json=eventDestinations,proto3" json:"event_destinations,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ListEventDestinationsResponse) Reset() {
+	*x = ListEventDestinationsResponse{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEventDestinationsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEventDestinationsResponse) ProtoMessage() {}
+
+func (x *ListEventDestinationsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEventDestinationsResponse.ProtoReflect.Descriptor instead.
+func (*ListEventDestinationsResponse) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *ListEventDestinationsResponse) GetEventDestinations() []*EventDestination {
+	if x != nil {
+		return x.EventDestinations
+	}
+	return nil
+}
+
+type CreateEventSubscriptionRequest struct {
+	state             protoimpl.MessageState     `protogen:"open.v1"`
+	EventDestination  *Resource_EventDestination `protobuf:"bytes,1,opt,name=event_destination,json=eventDestination,proto3" json:"event_destination,omitempty"`
+	EventSubscription *EventSubscription         `protobuf:"bytes,2,opt,name=event_subscription,json=eventSubscription,proto3" json:"event_subscription,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *CreateEventSubscriptionRequest) Reset() {
+	*x = CreateEventSubscriptionRequest{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateEventSubscriptionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateEventSubscriptionRequest) ProtoMessage() {}
+
+func (x *CreateEventSubscriptionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateEventSubscriptionRequest.ProtoReflect.Descriptor instead.
+func (*CreateEventSubscriptionRequest) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *CreateEventSubscriptionRequest) GetEventDestination() *Resource_EventDestination {
+	if x != nil {
+		return x.EventDestination
+	}
+	return nil
+}
+
+func (x *CreateEventSubscriptionRequest) GetEventSubscription() *EventSubscription {
+	if x != nil {
+		return x.EventSubscription
+	}
+	return nil
+}
+
+type CreateEventSubscriptionResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	EventSubscription *EventSubscription     `protobuf:"bytes,2,opt,name=event_subscription,json=eventSubscription,proto3" json:"event_subscription,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *CreateEventSubscriptionResponse) Reset() {
+	*x = CreateEventSubscriptionResponse{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateEventSubscriptionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateEventSubscriptionResponse) ProtoMessage() {}
+
+func (x *CreateEventSubscriptionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateEventSubscriptionResponse.ProtoReflect.Descriptor instead.
+func (*CreateEventSubscriptionResponse) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *CreateEventSubscriptionResponse) GetEventSubscription() *EventSubscription {
+	if x != nil {
+		return x.EventSubscription
+	}
+	return nil
+}
+
+type ReadEventSubscriptionRequest struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	ResourceId    *Resource_EventSubscription `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReadEventSubscriptionRequest) Reset() {
+	*x = ReadEventSubscriptionRequest{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadEventSubscriptionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadEventSubscriptionRequest) ProtoMessage() {}
+
+func (x *ReadEventSubscriptionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadEventSubscriptionRequest.ProtoReflect.Descriptor instead.
+func (*ReadEventSubscriptionRequest) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *ReadEventSubscriptionRequest) GetResourceId() *Resource_EventSubscription {
+	if x != nil {
+		return x.ResourceId
+	}
+	return nil
+}
+
+type ReadEventSubscriptionResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	EventSubscription *EventSubscription     `protobuf:"bytes,1,opt,name=event_subscription,json=eventSubscription,proto3" json:"event_subscription,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ReadEventSubscriptionResponse) Reset() {
+	*x = ReadEventSubscriptionResponse{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadEventSubscriptionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadEventSubscriptionResponse) ProtoMessage() {}
+
+func (x *ReadEventSubscriptionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadEventSubscriptionResponse.ProtoReflect.Descriptor instead.
+func (*ReadEventSubscriptionResponse) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *ReadEventSubscriptionResponse) GetEventSubscription() *EventSubscription {
+	if x != nil {
+		return x.EventSubscription
+	}
+	return nil
+}
+
+type UpdateEventSubscriptionRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	EventSubscription *EventSubscription     `protobuf:"bytes,1,opt,name=event_subscription,json=eventSubscription,proto3" json:"event_subscription,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *UpdateEventSubscriptionRequest) Reset() {
+	*x = UpdateEventSubscriptionRequest{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[62]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateEventSubscriptionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateEventSubscriptionRequest) ProtoMessage() {}
+
+func (x *UpdateEventSubscriptionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[62]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateEventSubscriptionRequest.ProtoReflect.Descriptor instead.
+func (*UpdateEventSubscriptionRequest) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{62}
+}
+
+func (x *UpdateEventSubscriptionRequest) GetEventSubscription() *EventSubscription {
+	if x != nil {
+		return x.EventSubscription
+	}
+	return nil
+}
+
+type UpdateEventSubscriptionResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	EventSubscription *EventSubscription     `protobuf:"bytes,1,opt,name=event_subscription,json=eventSubscription,proto3" json:"event_subscription,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *UpdateEventSubscriptionResponse) Reset() {
+	*x = UpdateEventSubscriptionResponse{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[63]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateEventSubscriptionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateEventSubscriptionResponse) ProtoMessage() {}
+
+func (x *UpdateEventSubscriptionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[63]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateEventSubscriptionResponse.ProtoReflect.Descriptor instead.
+func (*UpdateEventSubscriptionResponse) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{63}
+}
+
+func (x *UpdateEventSubscriptionResponse) GetEventSubscription() *EventSubscription {
+	if x != nil {
+		return x.EventSubscription
+	}
+	return nil
+}
+
+type DeleteEventSubscriptionRequest struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	ResourceId    *Resource_EventSubscription `protobuf:"bytes,1,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteEventSubscriptionRequest) Reset() {
+	*x = DeleteEventSubscriptionRequest{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[64]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteEventSubscriptionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteEventSubscriptionRequest) ProtoMessage() {}
+
+func (x *DeleteEventSubscriptionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[64]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteEventSubscriptionRequest.ProtoReflect.Descriptor instead.
+func (*DeleteEventSubscriptionRequest) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{64}
+}
+
+func (x *DeleteEventSubscriptionRequest) GetResourceId() *Resource_EventSubscription {
+	if x != nil {
+		return x.ResourceId
+	}
+	return nil
+}
+
+type DeleteEventSubscriptionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteEventSubscriptionResponse) Reset() {
+	*x = DeleteEventSubscriptionResponse{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteEventSubscriptionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteEventSubscriptionResponse) ProtoMessage() {}
+
+func (x *DeleteEventSubscriptionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteEventSubscriptionResponse.ProtoReflect.Descriptor instead.
+func (*DeleteEventSubscriptionResponse) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{65}
+}
+
+type ListEventSubscriptionsRequest struct {
+	state              protoimpl.MessageState     `protogen:"open.v1"`
+	EventDestinationId *Resource_EventDestination `protobuf:"bytes,1,opt,name=event_destination_id,json=eventDestinationId,proto3" json:"event_destination_id,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ListEventSubscriptionsRequest) Reset() {
+	*x = ListEventSubscriptionsRequest{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEventSubscriptionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEventSubscriptionsRequest) ProtoMessage() {}
+
+func (x *ListEventSubscriptionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEventSubscriptionsRequest.ProtoReflect.Descriptor instead.
+func (*ListEventSubscriptionsRequest) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *ListEventSubscriptionsRequest) GetEventDestinationId() *Resource_EventDestination {
+	if x != nil {
+		return x.EventDestinationId
+	}
+	return nil
+}
+
+type ListEventSubscriptionsResponse struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	EventSubscriptions []*EventSubscription   `protobuf:"bytes,1,rep,name=event_subscriptions,json=eventSubscriptions,proto3" json:"event_subscriptions,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ListEventSubscriptionsResponse) Reset() {
+	*x = ListEventSubscriptionsResponse{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListEventSubscriptionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListEventSubscriptionsResponse) ProtoMessage() {}
+
+func (x *ListEventSubscriptionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListEventSubscriptionsResponse.ProtoReflect.Descriptor instead.
+func (*ListEventSubscriptionsResponse) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *ListEventSubscriptionsResponse) GetEventSubscriptions() []*EventSubscription {
+	if x != nil {
+		return x.EventSubscriptions
+	}
+	return nil
 }
 
 type Resource_Organization struct {
@@ -2459,7 +3614,7 @@ type Resource_Organization struct {
 
 func (x *Resource_Organization) Reset() {
 	*x = Resource_Organization{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[46]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2471,7 +3626,7 @@ func (x *Resource_Organization) String() string {
 func (*Resource_Organization) ProtoMessage() {}
 
 func (x *Resource_Organization) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[46]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2504,7 +3659,7 @@ type Resource_Workspace struct {
 
 func (x *Resource_Workspace) Reset() {
 	*x = Resource_Workspace{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[47]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2516,7 +3671,7 @@ func (x *Resource_Workspace) String() string {
 func (*Resource_Workspace) ProtoMessage() {}
 
 func (x *Resource_Workspace) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[47]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2556,7 +3711,7 @@ type Resource_Playground struct {
 
 func (x *Resource_Playground) Reset() {
 	*x = Resource_Playground{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[48]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2568,7 +3723,7 @@ func (x *Resource_Playground) String() string {
 func (*Resource_Playground) ProtoMessage() {}
 
 func (x *Resource_Playground) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[48]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2609,7 +3764,7 @@ type Resource_Store struct {
 
 func (x *Resource_Store) Reset() {
 	*x = Resource_Store{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[49]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2621,7 +3776,7 @@ func (x *Resource_Store) String() string {
 func (*Resource_Store) ProtoMessage() {}
 
 func (x *Resource_Store) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[49]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2669,7 +3824,7 @@ type Resource_Deployment struct {
 
 func (x *Resource_Deployment) Reset() {
 	*x = Resource_Deployment{}
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[50]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2681,7 +3836,7 @@ func (x *Resource_Deployment) String() string {
 func (*Resource_Deployment) ProtoMessage() {}
 
 func (x *Resource_Deployment) ProtoReflect() protoreflect.Message {
-	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[50]
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2718,11 +3873,274 @@ func (x *Resource_Deployment) GetId() string {
 	return ""
 }
 
+type Resource_EventDestination struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	Id             string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *Resource_EventDestination) Reset() {
+	*x = Resource_EventDestination{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_EventDestination) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_EventDestination) ProtoMessage() {}
+
+func (x *Resource_EventDestination) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Resource_EventDestination.ProtoReflect.Descriptor instead.
+func (*Resource_EventDestination) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{0, 5}
+}
+
+func (x *Resource_EventDestination) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *Resource_EventDestination) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type Resource_EventSubscription struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId     string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	EventDestinationId string                 `protobuf:"bytes,2,opt,name=event_destination_id,json=eventDestinationId,proto3" json:"event_destination_id,omitempty"`
+	Id                 string                 `protobuf:"bytes,3,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *Resource_EventSubscription) Reset() {
+	*x = Resource_EventSubscription{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Resource_EventSubscription) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Resource_EventSubscription) ProtoMessage() {}
+
+func (x *Resource_EventSubscription) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Resource_EventSubscription.ProtoReflect.Descriptor instead.
+func (*Resource_EventSubscription) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{0, 6}
+}
+
+func (x *Resource_EventSubscription) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *Resource_EventSubscription) GetEventDestinationId() string {
+	if x != nil {
+		return x.EventDestinationId
+	}
+	return ""
+}
+
+func (x *Resource_EventSubscription) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type EventDestination_WebHook struct {
+	state         protoimpl.MessageState                 `protogen:"open.v1"`
+	Url           string                                 `protobuf:"bytes,1,opt,name=url,proto3" json:"url,omitempty"`
+	PayloadFormat EventDestination_WebHook_PayloadFormat `protobuf:"varint,2,opt,name=payload_format,json=payloadFormat,proto3,enum=cerbos.cloud.provision.v1.EventDestination_WebHook_PayloadFormat" json:"payload_format,omitempty"`
+	Secret        string                                 `protobuf:"bytes,3,opt,name=secret,proto3" json:"secret,omitempty"`
+	Headers       map[string]string                      `protobuf:"bytes,4,rep,name=headers,proto3" json:"headers,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EventDestination_WebHook) Reset() {
+	*x = EventDestination_WebHook{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EventDestination_WebHook) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EventDestination_WebHook) ProtoMessage() {}
+
+func (x *EventDestination_WebHook) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EventDestination_WebHook.ProtoReflect.Descriptor instead.
+func (*EventDestination_WebHook) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{8, 0}
+}
+
+func (x *EventDestination_WebHook) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *EventDestination_WebHook) GetPayloadFormat() EventDestination_WebHook_PayloadFormat {
+	if x != nil {
+		return x.PayloadFormat
+	}
+	return EventDestination_WebHook_PAYLOAD_FORMAT_UNSPECIFIED
+}
+
+func (x *EventDestination_WebHook) GetSecret() string {
+	if x != nil {
+		return x.Secret
+	}
+	return ""
+}
+
+func (x *EventDestination_WebHook) GetHeaders() map[string]string {
+	if x != nil {
+		return x.Headers
+	}
+	return nil
+}
+
+type EventSubscription_Filter struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Types that are valid to be assigned to Scope:
+	//
+	//	*EventSubscription_Filter_WorkspaceId
+	//	*EventSubscription_Filter_DeploymentId
+	Scope         isEventSubscription_Filter_Scope `protobuf_oneof:"scope"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EventSubscription_Filter) Reset() {
+	*x = EventSubscription_Filter{}
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EventSubscription_Filter) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EventSubscription_Filter) ProtoMessage() {}
+
+func (x *EventSubscription_Filter) ProtoReflect() protoreflect.Message {
+	mi := &file_cerbos_cloud_provision_v1_provision_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EventSubscription_Filter.ProtoReflect.Descriptor instead.
+func (*EventSubscription_Filter) Descriptor() ([]byte, []int) {
+	return file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP(), []int{9, 0}
+}
+
+func (x *EventSubscription_Filter) GetScope() isEventSubscription_Filter_Scope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *EventSubscription_Filter) GetWorkspaceId() string {
+	if x != nil {
+		if x, ok := x.Scope.(*EventSubscription_Filter_WorkspaceId); ok {
+			return x.WorkspaceId
+		}
+	}
+	return ""
+}
+
+func (x *EventSubscription_Filter) GetDeploymentId() string {
+	if x != nil {
+		if x, ok := x.Scope.(*EventSubscription_Filter_DeploymentId); ok {
+			return x.DeploymentId
+		}
+	}
+	return ""
+}
+
+type isEventSubscription_Filter_Scope interface {
+	isEventSubscription_Filter_Scope()
+}
+
+type EventSubscription_Filter_WorkspaceId struct {
+	WorkspaceId string `protobuf:"bytes,1,opt,name=workspace_id,json=workspaceId,proto3,oneof"`
+}
+
+type EventSubscription_Filter_DeploymentId struct {
+	DeploymentId string `protobuf:"bytes,2,opt,name=deployment_id,json=deploymentId,proto3,oneof"`
+}
+
+func (*EventSubscription_Filter_WorkspaceId) isEventSubscription_Filter_Scope() {}
+
+func (*EventSubscription_Filter_DeploymentId) isEventSubscription_Filter_Scope() {}
+
 var File_cerbos_cloud_provision_v1_provision_proto protoreflect.FileDescriptor
 
 const file_cerbos_cloud_provision_v1_provision_proto_rawDesc = "" +
 	"\n" +
-	")cerbos/cloud/provision/v1/provision.proto\x12\x19cerbos.cloud.provision.v1\x1a\x1bbuf/validate/validate.proto\x1a\x19google/protobuf/any.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x93\a\n" +
+	")cerbos/cloud/provision/v1/provision.proto\x12\x19cerbos.cloud.provision.v1\x1a\x1bbuf/validate/validate.proto\x1a\x19google/protobuf/any.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe0\n" +
+	"\n" +
 	"\bResource\x12V\n" +
 	"\forganization\x18\x01 \x01(\v20.cerbos.cloud.provision.v1.Resource.OrganizationH\x00R\forganization\x12M\n" +
 	"\tworkspace\x18\x02 \x01(\v2-.cerbos.cloud.provision.v1.Resource.WorkspaceH\x00R\tworkspace\x12P\n" +
@@ -2732,7 +4150,9 @@ const file_cerbos_cloud_provision_v1_provision_proto_rawDesc = "" +
 	"\x05store\x18\x04 \x01(\v2).cerbos.cloud.provision.v1.Resource.StoreH\x00R\x05store\x12P\n" +
 	"\n" +
 	"deployment\x18\x05 \x01(\v2..cerbos.cloud.provision.v1.Resource.DeploymentH\x00R\n" +
-	"deployment\x1a(\n" +
+	"deployment\x12c\n" +
+	"\x11event_destination\x18\x06 \x01(\v24.cerbos.cloud.provision.v1.Resource.EventDestinationH\x00R\x10eventDestination\x12f\n" +
+	"\x12event_subscription\x18\a \x01(\v25.cerbos.cloud.provision.v1.Resource.EventSubscriptionH\x00R\x11eventSubscription\x1a(\n" +
 	"\fOrganization\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fR\x02id\x1aX\n" +
 	"\tWorkspace\x121\n" +
@@ -2750,6 +4170,13 @@ const file_cerbos_cloud_provision_v1_provision_proto_rawDesc = "" +
 	"Deployment\x121\n" +
 	"\x0forganization_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fR\x0eorganizationId\x12+\n" +
 	"\fworkspace_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fR\vworkspaceId\x12\x18\n" +
+	"\x02id\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fR\x02id\x1a_\n" +
+	"\x10EventDestination\x121\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fR\x0eorganizationId\x12\x18\n" +
+	"\x02id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fR\x02id\x1a\x9c\x01\n" +
+	"\x11EventSubscription\x121\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fR\x0eorganizationId\x12:\n" +
+	"\x14event_destination_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fR\x12eventDestinationId\x12\x18\n" +
 	"\x02id\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fR\x02idB\r\n" +
 	"\x04kind\x12\x05\xbaH\x02\b\x01\"u\n" +
 	"\fOrganization\x12Q\n" +
@@ -2796,7 +4223,40 @@ const file_cerbos_cloud_provision_v1_provision_proto_rawDesc = "" +
 	"\x10KIND_UNSPECIFIED\x10\x00\x12\x10\n" +
 	"\fKIND_SIGNOFF\x10\x01\"N\n" +
 	"\x1eDeploymentSignOffConfiguration\x12,\n" +
-	"\fnum_required\x18\x01 \x01(\rB\t\xbaH\x06*\x04\x10\x05 \x00R\vnumRequired\"\x1a\n" +
+	"\fnum_required\x18\x01 \x01(\rB\t\xbaH\x06*\x04\x10\x05 \x00R\vnumRequired\"\xa0\x05\n" +
+	"\x10EventDestination\x12U\n" +
+	"\vresource_id\x18\x01 \x01(\v24.cerbos.cloud.provision.v1.Resource.EventDestinationR\n" +
+	"resourceId\x12\x1e\n" +
+	"\x04name\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x00\x18\x80\x01R\x04name\x12O\n" +
+	"\awebhook\x18\x03 \x01(\v23.cerbos.cloud.provision.v1.EventDestination.WebHookH\x00R\awebhook\x1a\xad\x03\n" +
+	"\aWebHook\x12\x1a\n" +
+	"\x03url\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01R\x03url\x12r\n" +
+	"\x0epayload_format\x18\x02 \x01(\x0e2A.cerbos.cloud.provision.v1.EventDestination.WebHook.PayloadFormatB\b\xbaH\x05\x82\x01\x02 \x00R\rpayloadFormat\x12\x16\n" +
+	"\x06secret\x18\x03 \x01(\tR\x06secret\x12Z\n" +
+	"\aheaders\x18\x04 \x03(\v2@.cerbos.cloud.provision.v1.EventDestination.WebHook.HeadersEntryR\aheaders\x1a:\n" +
+	"\fHeadersEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"b\n" +
+	"\rPayloadFormat\x12\x1e\n" +
+	"\x1aPAYLOAD_FORMAT_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13PAYLOAD_FORMAT_JSON\x10\x01\x12\x18\n" +
+	"\x14PAYLOAD_FORMAT_SLACK\x10\x02B\x14\n" +
+	"\vdestination\x12\x05\xbaH\x02\b\x01\"\xde\x03\n" +
+	"\x11EventSubscription\x12V\n" +
+	"\vresource_id\x18\x01 \x01(\v25.cerbos.cloud.provision.v1.Resource.EventSubscriptionR\n" +
+	"resourceId\x12O\n" +
+	"\x04kind\x18\x02 \x01(\x0e21.cerbos.cloud.provision.v1.EventSubscription.KindB\b\xbaH\x05\x82\x01\x02 \x00R\x04kind\x12M\n" +
+	"\afilters\x18\x03 \x03(\v23.cerbos.cloud.provision.v1.EventSubscription.FilterR\afilters\x1aq\n" +
+	"\x06Filter\x12-\n" +
+	"\fworkspace_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fH\x00R\vworkspaceId\x12/\n" +
+	"\rdeployment_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01\fH\x00R\fdeploymentIdB\a\n" +
+	"\x05scope\"^\n" +
+	"\x04Kind\x12\x14\n" +
+	"\x10KIND_UNSPECIFIED\x10\x00\x12\f\n" +
+	"\bKIND_ALL\x10\x01\x12\x17\n" +
+	"\x13KIND_BUILD_FINISHED\x10\x02\x12\x19\n" +
+	"\x15KIND_BUNDLE_PUBLISHED\x10\x03\"\x1a\n" +
 	"\x18ListOrganizationsRequest\"j\n" +
 	"\x19ListOrganizationsResponse\x12M\n" +
 	"\rorganizations\x18\x01 \x03(\v2'.cerbos.cloud.provision.v1.OrganizationR\rorganizations\"t\n" +
@@ -2907,7 +4367,51 @@ const file_cerbos_cloud_provision_v1_provision_proto_rawDesc = "" +
 	"\x17DeleteDeploymentRequest\x12W\n" +
 	"\vresource_id\x18\x01 \x01(\v2..cerbos.cloud.provision.v1.Resource.DeploymentB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"resourceId\"\x1a\n" +
-	"\x18DeleteDeploymentResponse2\xbb\x11\n" +
+	"\x18DeleteDeploymentResponse\"\xdf\x01\n" +
+	"\x1dCreateEventDestinationRequest\x12\\\n" +
+	"\forganization\x18\x01 \x01(\v20.cerbos.cloud.provision.v1.Resource.OrganizationB\x06\xbaH\x03\xc8\x01\x01R\forganization\x12`\n" +
+	"\x11event_destination\x18\x02 \x01(\v2+.cerbos.cloud.provision.v1.EventDestinationB\x06\xbaH\x03\xc8\x01\x01R\x10eventDestination\"z\n" +
+	"\x1eCreateEventDestinationResponse\x12X\n" +
+	"\x11event_destination\x18\x02 \x01(\v2+.cerbos.cloud.provision.v1.EventDestinationR\x10eventDestination\"|\n" +
+	"\x1bReadEventDestinationRequest\x12]\n" +
+	"\vresource_id\x18\x01 \x01(\v24.cerbos.cloud.provision.v1.Resource.EventDestinationB\x06\xbaH\x03\xc8\x01\x01R\n" +
+	"resourceId\"x\n" +
+	"\x1cReadEventDestinationResponse\x12X\n" +
+	"\x11event_destination\x18\x01 \x01(\v2+.cerbos.cloud.provision.v1.EventDestinationR\x10eventDestination\"\x81\x01\n" +
+	"\x1dUpdateEventDestinationRequest\x12`\n" +
+	"\x11event_destination\x18\x01 \x01(\v2+.cerbos.cloud.provision.v1.EventDestinationB\x06\xbaH\x03\xc8\x01\x01R\x10eventDestination\"z\n" +
+	"\x1eUpdateEventDestinationResponse\x12X\n" +
+	"\x11event_destination\x18\x01 \x01(\v2+.cerbos.cloud.provision.v1.EventDestinationR\x10eventDestination\"~\n" +
+	"\x1dDeleteEventDestinationRequest\x12]\n" +
+	"\vresource_id\x18\x01 \x01(\v24.cerbos.cloud.provision.v1.Resource.EventDestinationB\x06\xbaH\x03\xc8\x01\x01R\n" +
+	"resourceId\" \n" +
+	"\x1eDeleteEventDestinationResponse\"y\n" +
+	"\x1cListEventDestinationsRequest\x12Y\n" +
+	"\x0forganization_id\x18\x01 \x01(\v20.cerbos.cloud.provision.v1.Resource.OrganizationR\x0eorganizationId\"{\n" +
+	"\x1dListEventDestinationsResponse\x12Z\n" +
+	"\x12event_destinations\x18\x01 \x03(\v2+.cerbos.cloud.provision.v1.EventDestinationR\x11eventDestinations\"\xf0\x01\n" +
+	"\x1eCreateEventSubscriptionRequest\x12i\n" +
+	"\x11event_destination\x18\x01 \x01(\v24.cerbos.cloud.provision.v1.Resource.EventDestinationB\x06\xbaH\x03\xc8\x01\x01R\x10eventDestination\x12c\n" +
+	"\x12event_subscription\x18\x02 \x01(\v2,.cerbos.cloud.provision.v1.EventSubscriptionB\x06\xbaH\x03\xc8\x01\x01R\x11eventSubscription\"~\n" +
+	"\x1fCreateEventSubscriptionResponse\x12[\n" +
+	"\x12event_subscription\x18\x02 \x01(\v2,.cerbos.cloud.provision.v1.EventSubscriptionR\x11eventSubscription\"~\n" +
+	"\x1cReadEventSubscriptionRequest\x12^\n" +
+	"\vresource_id\x18\x01 \x01(\v25.cerbos.cloud.provision.v1.Resource.EventSubscriptionB\x06\xbaH\x03\xc8\x01\x01R\n" +
+	"resourceId\"|\n" +
+	"\x1dReadEventSubscriptionResponse\x12[\n" +
+	"\x12event_subscription\x18\x01 \x01(\v2,.cerbos.cloud.provision.v1.EventSubscriptionR\x11eventSubscription\"\x85\x01\n" +
+	"\x1eUpdateEventSubscriptionRequest\x12c\n" +
+	"\x12event_subscription\x18\x01 \x01(\v2,.cerbos.cloud.provision.v1.EventSubscriptionB\x06\xbaH\x03\xc8\x01\x01R\x11eventSubscription\"~\n" +
+	"\x1fUpdateEventSubscriptionResponse\x12[\n" +
+	"\x12event_subscription\x18\x01 \x01(\v2,.cerbos.cloud.provision.v1.EventSubscriptionR\x11eventSubscription\"\x80\x01\n" +
+	"\x1eDeleteEventSubscriptionRequest\x12^\n" +
+	"\vresource_id\x18\x01 \x01(\v25.cerbos.cloud.provision.v1.Resource.EventSubscriptionB\x06\xbaH\x03\xc8\x01\x01R\n" +
+	"resourceId\"!\n" +
+	"\x1fDeleteEventSubscriptionResponse\"\x87\x01\n" +
+	"\x1dListEventSubscriptionsRequest\x12f\n" +
+	"\x14event_destination_id\x18\x01 \x01(\v24.cerbos.cloud.provision.v1.Resource.EventDestinationR\x12eventDestinationId\"\x7f\n" +
+	"\x1eListEventSubscriptionsResponse\x12]\n" +
+	"\x13event_subscriptions\x18\x01 \x03(\v2,.cerbos.cloud.provision.v1.EventSubscriptionR\x12eventSubscriptions2\xf8\x1c\n" +
 	"\x1cCerbosHubProvisioningService\x12\x83\x01\n" +
 	"\x11ListOrganizations\x123.cerbos.cloud.provision.v1.ListOrganizationsRequest\x1a4.cerbos.cloud.provision.v1.ListOrganizationsResponse\"\x03\x90\x02\x01\x12\x80\x01\n" +
 	"\x10ReadOrganization\x122.cerbos.cloud.provision.v1.ReadOrganizationRequest\x1a3.cerbos.cloud.provision.v1.ReadOrganizationResponse\"\x03\x90\x02\x01\x12\x83\x01\n" +
@@ -2927,7 +4431,17 @@ const file_cerbos_cloud_provision_v1_provision_proto_rawDesc = "" +
 	"\vCreateStore\x12-.cerbos.cloud.provision.v1.CreateStoreRequest\x1a..cerbos.cloud.provision.v1.CreateStoreResponse\"\x00\x12k\n" +
 	"\tReadStore\x12+.cerbos.cloud.provision.v1.ReadStoreRequest\x1a,.cerbos.cloud.provision.v1.ReadStoreResponse\"\x03\x90\x02\x01\x12n\n" +
 	"\vUpdateStore\x12-.cerbos.cloud.provision.v1.UpdateStoreRequest\x1a..cerbos.cloud.provision.v1.UpdateStoreResponse\"\x00\x12n\n" +
-	"\vDeleteStore\x12-.cerbos.cloud.provision.v1.DeleteStoreRequest\x1a..cerbos.cloud.provision.v1.DeleteStoreResponse\"\x00B\x8c\x01\n" +
+	"\vDeleteStore\x12-.cerbos.cloud.provision.v1.DeleteStoreRequest\x1a..cerbos.cloud.provision.v1.DeleteStoreResponse\"\x00\x12\x8f\x01\n" +
+	"\x15ListEventDestinations\x127.cerbos.cloud.provision.v1.ListEventDestinationsRequest\x1a8.cerbos.cloud.provision.v1.ListEventDestinationsResponse\"\x03\x90\x02\x01\x12\x8f\x01\n" +
+	"\x16CreateEventDestination\x128.cerbos.cloud.provision.v1.CreateEventDestinationRequest\x1a9.cerbos.cloud.provision.v1.CreateEventDestinationResponse\"\x00\x12\x8c\x01\n" +
+	"\x14ReadEventDestination\x126.cerbos.cloud.provision.v1.ReadEventDestinationRequest\x1a7.cerbos.cloud.provision.v1.ReadEventDestinationResponse\"\x03\x90\x02\x01\x12\x8f\x01\n" +
+	"\x16UpdateEventDestination\x128.cerbos.cloud.provision.v1.UpdateEventDestinationRequest\x1a9.cerbos.cloud.provision.v1.UpdateEventDestinationResponse\"\x00\x12\x8f\x01\n" +
+	"\x16DeleteEventDestination\x128.cerbos.cloud.provision.v1.DeleteEventDestinationRequest\x1a9.cerbos.cloud.provision.v1.DeleteEventDestinationResponse\"\x00\x12\x92\x01\n" +
+	"\x16ListEventSubscriptions\x128.cerbos.cloud.provision.v1.ListEventSubscriptionsRequest\x1a9.cerbos.cloud.provision.v1.ListEventSubscriptionsResponse\"\x03\x90\x02\x01\x12\x92\x01\n" +
+	"\x17CreateEventSubscription\x129.cerbos.cloud.provision.v1.CreateEventSubscriptionRequest\x1a:.cerbos.cloud.provision.v1.CreateEventSubscriptionResponse\"\x00\x12\x8f\x01\n" +
+	"\x15ReadEventSubscription\x127.cerbos.cloud.provision.v1.ReadEventSubscriptionRequest\x1a8.cerbos.cloud.provision.v1.ReadEventSubscriptionResponse\"\x03\x90\x02\x01\x12\x92\x01\n" +
+	"\x17UpdateEventSubscription\x129.cerbos.cloud.provision.v1.UpdateEventSubscriptionRequest\x1a:.cerbos.cloud.provision.v1.UpdateEventSubscriptionResponse\"\x00\x12\x92\x01\n" +
+	"\x17DeleteEventSubscription\x129.cerbos.cloud.provision.v1.DeleteEventSubscriptionRequest\x1a:.cerbos.cloud.provision.v1.DeleteEventSubscriptionResponse\"\x00B\x8c\x01\n" +
 	"!dev.cerbos.api.cloud.v1.provisionZGgithub.com/cerbos/cloud-api/genpb/cerbos/cloud/provision/v1;provisionv1\xaa\x02\x1dCerbos.Api.Cloud.V1.Provisionb\x06proto3"
 
 var (
@@ -2942,156 +4456,234 @@ func file_cerbos_cloud_provision_v1_provision_proto_rawDescGZIP() []byte {
 	return file_cerbos_cloud_provision_v1_provision_proto_rawDescData
 }
 
-var file_cerbos_cloud_provision_v1_provision_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_cerbos_cloud_provision_v1_provision_proto_msgTypes = make([]protoimpl.MessageInfo, 51)
+var file_cerbos_cloud_provision_v1_provision_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_cerbos_cloud_provision_v1_provision_proto_msgTypes = make([]protoimpl.MessageInfo, 78)
 var file_cerbos_cloud_provision_v1_provision_proto_goTypes = []any{
-	(DeploymentReleaseCondition_Kind)(0),   // 0: cerbos.cloud.provision.v1.DeploymentReleaseCondition.Kind
-	(*Resource)(nil),                       // 1: cerbos.cloud.provision.v1.Resource
-	(*Organization)(nil),                   // 2: cerbos.cloud.provision.v1.Organization
-	(*Workspace)(nil),                      // 3: cerbos.cloud.provision.v1.Workspace
-	(*Store)(nil),                          // 4: cerbos.cloud.provision.v1.Store
-	(*StoreGitHubConnection)(nil),          // 5: cerbos.cloud.provision.v1.StoreGitHubConnection
-	(*Deployment)(nil),                     // 6: cerbos.cloud.provision.v1.Deployment
-	(*DeploymentReleaseCondition)(nil),     // 7: cerbos.cloud.provision.v1.DeploymentReleaseCondition
-	(*DeploymentSignOffConfiguration)(nil), // 8: cerbos.cloud.provision.v1.DeploymentSignOffConfiguration
-	(*ListOrganizationsRequest)(nil),       // 9: cerbos.cloud.provision.v1.ListOrganizationsRequest
-	(*ListOrganizationsResponse)(nil),      // 10: cerbos.cloud.provision.v1.ListOrganizationsResponse
-	(*ReadOrganizationRequest)(nil),        // 11: cerbos.cloud.provision.v1.ReadOrganizationRequest
-	(*ReadOrganizationResponse)(nil),       // 12: cerbos.cloud.provision.v1.ReadOrganizationResponse
-	(*UpdateOrganizationRequest)(nil),      // 13: cerbos.cloud.provision.v1.UpdateOrganizationRequest
-	(*UpdateOrganizationResponse)(nil),     // 14: cerbos.cloud.provision.v1.UpdateOrganizationResponse
-	(*ListWorkspacesRequest)(nil),          // 15: cerbos.cloud.provision.v1.ListWorkspacesRequest
-	(*ListWorkspacesResponse)(nil),         // 16: cerbos.cloud.provision.v1.ListWorkspacesResponse
-	(*CreateWorkspaceRequest)(nil),         // 17: cerbos.cloud.provision.v1.CreateWorkspaceRequest
-	(*CreateWorkspaceResponse)(nil),        // 18: cerbos.cloud.provision.v1.CreateWorkspaceResponse
-	(*ReadWorkspaceRequest)(nil),           // 19: cerbos.cloud.provision.v1.ReadWorkspaceRequest
-	(*ReadWorkspaceResponse)(nil),          // 20: cerbos.cloud.provision.v1.ReadWorkspaceResponse
-	(*UpdateWorkspaceRequest)(nil),         // 21: cerbos.cloud.provision.v1.UpdateWorkspaceRequest
-	(*UpdateWorkspaceResponse)(nil),        // 22: cerbos.cloud.provision.v1.UpdateWorkspaceResponse
-	(*DeleteWorkspaceRequest)(nil),         // 23: cerbos.cloud.provision.v1.DeleteWorkspaceRequest
-	(*DeleteWorkspaceResponse)(nil),        // 24: cerbos.cloud.provision.v1.DeleteWorkspaceResponse
-	(*ListStoresRequest)(nil),              // 25: cerbos.cloud.provision.v1.ListStoresRequest
-	(*ListStoresResponse)(nil),             // 26: cerbos.cloud.provision.v1.ListStoresResponse
-	(*CreateStoreRequest)(nil),             // 27: cerbos.cloud.provision.v1.CreateStoreRequest
-	(*CreateStoreResponse)(nil),            // 28: cerbos.cloud.provision.v1.CreateStoreResponse
-	(*SetStoreGitConnectionRequest)(nil),   // 29: cerbos.cloud.provision.v1.SetStoreGitConnectionRequest
-	(*SetStoreGitConnectionResponse)(nil),  // 30: cerbos.cloud.provision.v1.SetStoreGitConnectionResponse
-	(*ReadStoreRequest)(nil),               // 31: cerbos.cloud.provision.v1.ReadStoreRequest
-	(*ReadStoreResponse)(nil),              // 32: cerbos.cloud.provision.v1.ReadStoreResponse
-	(*UpdateStoreRequest)(nil),             // 33: cerbos.cloud.provision.v1.UpdateStoreRequest
-	(*UpdateStoreResponse)(nil),            // 34: cerbos.cloud.provision.v1.UpdateStoreResponse
-	(*DeleteStoreRequest)(nil),             // 35: cerbos.cloud.provision.v1.DeleteStoreRequest
-	(*DeleteStoreResponse)(nil),            // 36: cerbos.cloud.provision.v1.DeleteStoreResponse
-	(*ListDeploymentsRequest)(nil),         // 37: cerbos.cloud.provision.v1.ListDeploymentsRequest
-	(*ListDeploymentsResponse)(nil),        // 38: cerbos.cloud.provision.v1.ListDeploymentsResponse
-	(*CreateDeploymentRequest)(nil),        // 39: cerbos.cloud.provision.v1.CreateDeploymentRequest
-	(*CreateDeploymentResponse)(nil),       // 40: cerbos.cloud.provision.v1.CreateDeploymentResponse
-	(*ReadDeploymentRequest)(nil),          // 41: cerbos.cloud.provision.v1.ReadDeploymentRequest
-	(*ReadDeploymentResponse)(nil),         // 42: cerbos.cloud.provision.v1.ReadDeploymentResponse
-	(*UpdateDeploymentRequest)(nil),        // 43: cerbos.cloud.provision.v1.UpdateDeploymentRequest
-	(*UpdateDeploymentResponse)(nil),       // 44: cerbos.cloud.provision.v1.UpdateDeploymentResponse
-	(*DeleteDeploymentRequest)(nil),        // 45: cerbos.cloud.provision.v1.DeleteDeploymentRequest
-	(*DeleteDeploymentResponse)(nil),       // 46: cerbos.cloud.provision.v1.DeleteDeploymentResponse
-	(*Resource_Organization)(nil),          // 47: cerbos.cloud.provision.v1.Resource.Organization
-	(*Resource_Workspace)(nil),             // 48: cerbos.cloud.provision.v1.Resource.Workspace
-	(*Resource_Playground)(nil),            // 49: cerbos.cloud.provision.v1.Resource.Playground
-	(*Resource_Store)(nil),                 // 50: cerbos.cloud.provision.v1.Resource.Store
-	(*Resource_Deployment)(nil),            // 51: cerbos.cloud.provision.v1.Resource.Deployment
-	(*timestamppb.Timestamp)(nil),          // 52: google.protobuf.Timestamp
-	(*anypb.Any)(nil),                      // 53: google.protobuf.Any
+	(DeploymentReleaseCondition_Kind)(0),        // 0: cerbos.cloud.provision.v1.DeploymentReleaseCondition.Kind
+	(EventDestination_WebHook_PayloadFormat)(0), // 1: cerbos.cloud.provision.v1.EventDestination.WebHook.PayloadFormat
+	(EventSubscription_Kind)(0),                 // 2: cerbos.cloud.provision.v1.EventSubscription.Kind
+	(*Resource)(nil),                            // 3: cerbos.cloud.provision.v1.Resource
+	(*Organization)(nil),                        // 4: cerbos.cloud.provision.v1.Organization
+	(*Workspace)(nil),                           // 5: cerbos.cloud.provision.v1.Workspace
+	(*Store)(nil),                               // 6: cerbos.cloud.provision.v1.Store
+	(*StoreGitHubConnection)(nil),               // 7: cerbos.cloud.provision.v1.StoreGitHubConnection
+	(*Deployment)(nil),                          // 8: cerbos.cloud.provision.v1.Deployment
+	(*DeploymentReleaseCondition)(nil),          // 9: cerbos.cloud.provision.v1.DeploymentReleaseCondition
+	(*DeploymentSignOffConfiguration)(nil),      // 10: cerbos.cloud.provision.v1.DeploymentSignOffConfiguration
+	(*EventDestination)(nil),                    // 11: cerbos.cloud.provision.v1.EventDestination
+	(*EventSubscription)(nil),                   // 12: cerbos.cloud.provision.v1.EventSubscription
+	(*ListOrganizationsRequest)(nil),            // 13: cerbos.cloud.provision.v1.ListOrganizationsRequest
+	(*ListOrganizationsResponse)(nil),           // 14: cerbos.cloud.provision.v1.ListOrganizationsResponse
+	(*ReadOrganizationRequest)(nil),             // 15: cerbos.cloud.provision.v1.ReadOrganizationRequest
+	(*ReadOrganizationResponse)(nil),            // 16: cerbos.cloud.provision.v1.ReadOrganizationResponse
+	(*UpdateOrganizationRequest)(nil),           // 17: cerbos.cloud.provision.v1.UpdateOrganizationRequest
+	(*UpdateOrganizationResponse)(nil),          // 18: cerbos.cloud.provision.v1.UpdateOrganizationResponse
+	(*ListWorkspacesRequest)(nil),               // 19: cerbos.cloud.provision.v1.ListWorkspacesRequest
+	(*ListWorkspacesResponse)(nil),              // 20: cerbos.cloud.provision.v1.ListWorkspacesResponse
+	(*CreateWorkspaceRequest)(nil),              // 21: cerbos.cloud.provision.v1.CreateWorkspaceRequest
+	(*CreateWorkspaceResponse)(nil),             // 22: cerbos.cloud.provision.v1.CreateWorkspaceResponse
+	(*ReadWorkspaceRequest)(nil),                // 23: cerbos.cloud.provision.v1.ReadWorkspaceRequest
+	(*ReadWorkspaceResponse)(nil),               // 24: cerbos.cloud.provision.v1.ReadWorkspaceResponse
+	(*UpdateWorkspaceRequest)(nil),              // 25: cerbos.cloud.provision.v1.UpdateWorkspaceRequest
+	(*UpdateWorkspaceResponse)(nil),             // 26: cerbos.cloud.provision.v1.UpdateWorkspaceResponse
+	(*DeleteWorkspaceRequest)(nil),              // 27: cerbos.cloud.provision.v1.DeleteWorkspaceRequest
+	(*DeleteWorkspaceResponse)(nil),             // 28: cerbos.cloud.provision.v1.DeleteWorkspaceResponse
+	(*ListStoresRequest)(nil),                   // 29: cerbos.cloud.provision.v1.ListStoresRequest
+	(*ListStoresResponse)(nil),                  // 30: cerbos.cloud.provision.v1.ListStoresResponse
+	(*CreateStoreRequest)(nil),                  // 31: cerbos.cloud.provision.v1.CreateStoreRequest
+	(*CreateStoreResponse)(nil),                 // 32: cerbos.cloud.provision.v1.CreateStoreResponse
+	(*SetStoreGitConnectionRequest)(nil),        // 33: cerbos.cloud.provision.v1.SetStoreGitConnectionRequest
+	(*SetStoreGitConnectionResponse)(nil),       // 34: cerbos.cloud.provision.v1.SetStoreGitConnectionResponse
+	(*ReadStoreRequest)(nil),                    // 35: cerbos.cloud.provision.v1.ReadStoreRequest
+	(*ReadStoreResponse)(nil),                   // 36: cerbos.cloud.provision.v1.ReadStoreResponse
+	(*UpdateStoreRequest)(nil),                  // 37: cerbos.cloud.provision.v1.UpdateStoreRequest
+	(*UpdateStoreResponse)(nil),                 // 38: cerbos.cloud.provision.v1.UpdateStoreResponse
+	(*DeleteStoreRequest)(nil),                  // 39: cerbos.cloud.provision.v1.DeleteStoreRequest
+	(*DeleteStoreResponse)(nil),                 // 40: cerbos.cloud.provision.v1.DeleteStoreResponse
+	(*ListDeploymentsRequest)(nil),              // 41: cerbos.cloud.provision.v1.ListDeploymentsRequest
+	(*ListDeploymentsResponse)(nil),             // 42: cerbos.cloud.provision.v1.ListDeploymentsResponse
+	(*CreateDeploymentRequest)(nil),             // 43: cerbos.cloud.provision.v1.CreateDeploymentRequest
+	(*CreateDeploymentResponse)(nil),            // 44: cerbos.cloud.provision.v1.CreateDeploymentResponse
+	(*ReadDeploymentRequest)(nil),               // 45: cerbos.cloud.provision.v1.ReadDeploymentRequest
+	(*ReadDeploymentResponse)(nil),              // 46: cerbos.cloud.provision.v1.ReadDeploymentResponse
+	(*UpdateDeploymentRequest)(nil),             // 47: cerbos.cloud.provision.v1.UpdateDeploymentRequest
+	(*UpdateDeploymentResponse)(nil),            // 48: cerbos.cloud.provision.v1.UpdateDeploymentResponse
+	(*DeleteDeploymentRequest)(nil),             // 49: cerbos.cloud.provision.v1.DeleteDeploymentRequest
+	(*DeleteDeploymentResponse)(nil),            // 50: cerbos.cloud.provision.v1.DeleteDeploymentResponse
+	(*CreateEventDestinationRequest)(nil),       // 51: cerbos.cloud.provision.v1.CreateEventDestinationRequest
+	(*CreateEventDestinationResponse)(nil),      // 52: cerbos.cloud.provision.v1.CreateEventDestinationResponse
+	(*ReadEventDestinationRequest)(nil),         // 53: cerbos.cloud.provision.v1.ReadEventDestinationRequest
+	(*ReadEventDestinationResponse)(nil),        // 54: cerbos.cloud.provision.v1.ReadEventDestinationResponse
+	(*UpdateEventDestinationRequest)(nil),       // 55: cerbos.cloud.provision.v1.UpdateEventDestinationRequest
+	(*UpdateEventDestinationResponse)(nil),      // 56: cerbos.cloud.provision.v1.UpdateEventDestinationResponse
+	(*DeleteEventDestinationRequest)(nil),       // 57: cerbos.cloud.provision.v1.DeleteEventDestinationRequest
+	(*DeleteEventDestinationResponse)(nil),      // 58: cerbos.cloud.provision.v1.DeleteEventDestinationResponse
+	(*ListEventDestinationsRequest)(nil),        // 59: cerbos.cloud.provision.v1.ListEventDestinationsRequest
+	(*ListEventDestinationsResponse)(nil),       // 60: cerbos.cloud.provision.v1.ListEventDestinationsResponse
+	(*CreateEventSubscriptionRequest)(nil),      // 61: cerbos.cloud.provision.v1.CreateEventSubscriptionRequest
+	(*CreateEventSubscriptionResponse)(nil),     // 62: cerbos.cloud.provision.v1.CreateEventSubscriptionResponse
+	(*ReadEventSubscriptionRequest)(nil),        // 63: cerbos.cloud.provision.v1.ReadEventSubscriptionRequest
+	(*ReadEventSubscriptionResponse)(nil),       // 64: cerbos.cloud.provision.v1.ReadEventSubscriptionResponse
+	(*UpdateEventSubscriptionRequest)(nil),      // 65: cerbos.cloud.provision.v1.UpdateEventSubscriptionRequest
+	(*UpdateEventSubscriptionResponse)(nil),     // 66: cerbos.cloud.provision.v1.UpdateEventSubscriptionResponse
+	(*DeleteEventSubscriptionRequest)(nil),      // 67: cerbos.cloud.provision.v1.DeleteEventSubscriptionRequest
+	(*DeleteEventSubscriptionResponse)(nil),     // 68: cerbos.cloud.provision.v1.DeleteEventSubscriptionResponse
+	(*ListEventSubscriptionsRequest)(nil),       // 69: cerbos.cloud.provision.v1.ListEventSubscriptionsRequest
+	(*ListEventSubscriptionsResponse)(nil),      // 70: cerbos.cloud.provision.v1.ListEventSubscriptionsResponse
+	(*Resource_Organization)(nil),               // 71: cerbos.cloud.provision.v1.Resource.Organization
+	(*Resource_Workspace)(nil),                  // 72: cerbos.cloud.provision.v1.Resource.Workspace
+	(*Resource_Playground)(nil),                 // 73: cerbos.cloud.provision.v1.Resource.Playground
+	(*Resource_Store)(nil),                      // 74: cerbos.cloud.provision.v1.Resource.Store
+	(*Resource_Deployment)(nil),                 // 75: cerbos.cloud.provision.v1.Resource.Deployment
+	(*Resource_EventDestination)(nil),           // 76: cerbos.cloud.provision.v1.Resource.EventDestination
+	(*Resource_EventSubscription)(nil),          // 77: cerbos.cloud.provision.v1.Resource.EventSubscription
+	(*EventDestination_WebHook)(nil),            // 78: cerbos.cloud.provision.v1.EventDestination.WebHook
+	nil,                                         // 79: cerbos.cloud.provision.v1.EventDestination.WebHook.HeadersEntry
+	(*EventSubscription_Filter)(nil),            // 80: cerbos.cloud.provision.v1.EventSubscription.Filter
+	(*timestamppb.Timestamp)(nil),               // 81: google.protobuf.Timestamp
+	(*anypb.Any)(nil),                           // 82: google.protobuf.Any
 }
 var file_cerbos_cloud_provision_v1_provision_proto_depIdxs = []int32{
-	47, // 0: cerbos.cloud.provision.v1.Resource.organization:type_name -> cerbos.cloud.provision.v1.Resource.Organization
-	48, // 1: cerbos.cloud.provision.v1.Resource.workspace:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
-	49, // 2: cerbos.cloud.provision.v1.Resource.playground:type_name -> cerbos.cloud.provision.v1.Resource.Playground
-	50, // 3: cerbos.cloud.provision.v1.Resource.store:type_name -> cerbos.cloud.provision.v1.Resource.Store
-	51, // 4: cerbos.cloud.provision.v1.Resource.deployment:type_name -> cerbos.cloud.provision.v1.Resource.Deployment
-	47, // 5: cerbos.cloud.provision.v1.Organization.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Organization
-	48, // 6: cerbos.cloud.provision.v1.Workspace.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
-	50, // 7: cerbos.cloud.provision.v1.Store.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Store
-	5,  // 8: cerbos.cloud.provision.v1.Store.github_connection:type_name -> cerbos.cloud.provision.v1.StoreGitHubConnection
-	51, // 9: cerbos.cloud.provision.v1.Deployment.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Deployment
-	52, // 10: cerbos.cloud.provision.v1.Deployment.bundle_activated_at:type_name -> google.protobuf.Timestamp
-	7,  // 11: cerbos.cloud.provision.v1.Deployment.release_conditions:type_name -> cerbos.cloud.provision.v1.DeploymentReleaseCondition
-	0,  // 12: cerbos.cloud.provision.v1.DeploymentReleaseCondition.kind:type_name -> cerbos.cloud.provision.v1.DeploymentReleaseCondition.Kind
-	53, // 13: cerbos.cloud.provision.v1.DeploymentReleaseCondition.configuration:type_name -> google.protobuf.Any
-	2,  // 14: cerbos.cloud.provision.v1.ListOrganizationsResponse.organizations:type_name -> cerbos.cloud.provision.v1.Organization
-	47, // 15: cerbos.cloud.provision.v1.ReadOrganizationRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Organization
-	2,  // 16: cerbos.cloud.provision.v1.ReadOrganizationResponse.organization:type_name -> cerbos.cloud.provision.v1.Organization
-	47, // 17: cerbos.cloud.provision.v1.UpdateOrganizationRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Organization
-	2,  // 18: cerbos.cloud.provision.v1.UpdateOrganizationResponse.organization:type_name -> cerbos.cloud.provision.v1.Organization
-	47, // 19: cerbos.cloud.provision.v1.ListWorkspacesRequest.organization:type_name -> cerbos.cloud.provision.v1.Resource.Organization
-	3,  // 20: cerbos.cloud.provision.v1.ListWorkspacesResponse.workspaces:type_name -> cerbos.cloud.provision.v1.Workspace
-	47, // 21: cerbos.cloud.provision.v1.CreateWorkspaceRequest.organization:type_name -> cerbos.cloud.provision.v1.Resource.Organization
-	3,  // 22: cerbos.cloud.provision.v1.CreateWorkspaceResponse.workspace:type_name -> cerbos.cloud.provision.v1.Workspace
-	48, // 23: cerbos.cloud.provision.v1.ReadWorkspaceRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
-	3,  // 24: cerbos.cloud.provision.v1.ReadWorkspaceResponse.workspace:type_name -> cerbos.cloud.provision.v1.Workspace
-	48, // 25: cerbos.cloud.provision.v1.UpdateWorkspaceRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
-	3,  // 26: cerbos.cloud.provision.v1.UpdateWorkspaceResponse.workspace:type_name -> cerbos.cloud.provision.v1.Workspace
-	48, // 27: cerbos.cloud.provision.v1.DeleteWorkspaceRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
-	48, // 28: cerbos.cloud.provision.v1.ListStoresRequest.workspace:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
-	4,  // 29: cerbos.cloud.provision.v1.ListStoresResponse.stores:type_name -> cerbos.cloud.provision.v1.Store
-	48, // 30: cerbos.cloud.provision.v1.CreateStoreRequest.workspace:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
-	4,  // 31: cerbos.cloud.provision.v1.CreateStoreResponse.store:type_name -> cerbos.cloud.provision.v1.Store
-	50, // 32: cerbos.cloud.provision.v1.SetStoreGitConnectionRequest.store:type_name -> cerbos.cloud.provision.v1.Resource.Store
-	5,  // 33: cerbos.cloud.provision.v1.SetStoreGitConnectionRequest.github_connection:type_name -> cerbos.cloud.provision.v1.StoreGitHubConnection
-	50, // 34: cerbos.cloud.provision.v1.ReadStoreRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Store
-	4,  // 35: cerbos.cloud.provision.v1.ReadStoreResponse.store:type_name -> cerbos.cloud.provision.v1.Store
-	50, // 36: cerbos.cloud.provision.v1.UpdateStoreRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Store
-	4,  // 37: cerbos.cloud.provision.v1.UpdateStoreResponse.store:type_name -> cerbos.cloud.provision.v1.Store
-	50, // 38: cerbos.cloud.provision.v1.DeleteStoreRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Store
-	48, // 39: cerbos.cloud.provision.v1.ListDeploymentsRequest.workspace:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
-	6,  // 40: cerbos.cloud.provision.v1.ListDeploymentsResponse.deployments:type_name -> cerbos.cloud.provision.v1.Deployment
-	48, // 41: cerbos.cloud.provision.v1.CreateDeploymentRequest.workspace:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
-	7,  // 42: cerbos.cloud.provision.v1.CreateDeploymentRequest.release_conditions:type_name -> cerbos.cloud.provision.v1.DeploymentReleaseCondition
-	6,  // 43: cerbos.cloud.provision.v1.CreateDeploymentResponse.deployment:type_name -> cerbos.cloud.provision.v1.Deployment
-	51, // 44: cerbos.cloud.provision.v1.ReadDeploymentRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Deployment
-	6,  // 45: cerbos.cloud.provision.v1.ReadDeploymentResponse.deployment:type_name -> cerbos.cloud.provision.v1.Deployment
-	51, // 46: cerbos.cloud.provision.v1.UpdateDeploymentRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Deployment
-	7,  // 47: cerbos.cloud.provision.v1.UpdateDeploymentRequest.release_conditions:type_name -> cerbos.cloud.provision.v1.DeploymentReleaseCondition
-	6,  // 48: cerbos.cloud.provision.v1.UpdateDeploymentResponse.deployment:type_name -> cerbos.cloud.provision.v1.Deployment
-	51, // 49: cerbos.cloud.provision.v1.DeleteDeploymentRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Deployment
-	9,  // 50: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListOrganizations:input_type -> cerbos.cloud.provision.v1.ListOrganizationsRequest
-	11, // 51: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadOrganization:input_type -> cerbos.cloud.provision.v1.ReadOrganizationRequest
-	13, // 52: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateOrganization:input_type -> cerbos.cloud.provision.v1.UpdateOrganizationRequest
-	15, // 53: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListWorkspaces:input_type -> cerbos.cloud.provision.v1.ListWorkspacesRequest
-	17, // 54: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateWorkspace:input_type -> cerbos.cloud.provision.v1.CreateWorkspaceRequest
-	19, // 55: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadWorkspace:input_type -> cerbos.cloud.provision.v1.ReadWorkspaceRequest
-	21, // 56: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateWorkspace:input_type -> cerbos.cloud.provision.v1.UpdateWorkspaceRequest
-	23, // 57: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteWorkspace:input_type -> cerbos.cloud.provision.v1.DeleteWorkspaceRequest
-	37, // 58: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListDeployments:input_type -> cerbos.cloud.provision.v1.ListDeploymentsRequest
-	39, // 59: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateDeployment:input_type -> cerbos.cloud.provision.v1.CreateDeploymentRequest
-	41, // 60: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadDeployment:input_type -> cerbos.cloud.provision.v1.ReadDeploymentRequest
-	43, // 61: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateDeployment:input_type -> cerbos.cloud.provision.v1.UpdateDeploymentRequest
-	45, // 62: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteDeployment:input_type -> cerbos.cloud.provision.v1.DeleteDeploymentRequest
-	25, // 63: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListStores:input_type -> cerbos.cloud.provision.v1.ListStoresRequest
-	27, // 64: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateStore:input_type -> cerbos.cloud.provision.v1.CreateStoreRequest
-	31, // 65: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadStore:input_type -> cerbos.cloud.provision.v1.ReadStoreRequest
-	33, // 66: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateStore:input_type -> cerbos.cloud.provision.v1.UpdateStoreRequest
-	35, // 67: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteStore:input_type -> cerbos.cloud.provision.v1.DeleteStoreRequest
-	10, // 68: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListOrganizations:output_type -> cerbos.cloud.provision.v1.ListOrganizationsResponse
-	12, // 69: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadOrganization:output_type -> cerbos.cloud.provision.v1.ReadOrganizationResponse
-	14, // 70: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateOrganization:output_type -> cerbos.cloud.provision.v1.UpdateOrganizationResponse
-	16, // 71: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListWorkspaces:output_type -> cerbos.cloud.provision.v1.ListWorkspacesResponse
-	18, // 72: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateWorkspace:output_type -> cerbos.cloud.provision.v1.CreateWorkspaceResponse
-	20, // 73: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadWorkspace:output_type -> cerbos.cloud.provision.v1.ReadWorkspaceResponse
-	22, // 74: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateWorkspace:output_type -> cerbos.cloud.provision.v1.UpdateWorkspaceResponse
-	24, // 75: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteWorkspace:output_type -> cerbos.cloud.provision.v1.DeleteWorkspaceResponse
-	38, // 76: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListDeployments:output_type -> cerbos.cloud.provision.v1.ListDeploymentsResponse
-	40, // 77: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateDeployment:output_type -> cerbos.cloud.provision.v1.CreateDeploymentResponse
-	42, // 78: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadDeployment:output_type -> cerbos.cloud.provision.v1.ReadDeploymentResponse
-	44, // 79: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateDeployment:output_type -> cerbos.cloud.provision.v1.UpdateDeploymentResponse
-	46, // 80: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteDeployment:output_type -> cerbos.cloud.provision.v1.DeleteDeploymentResponse
-	26, // 81: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListStores:output_type -> cerbos.cloud.provision.v1.ListStoresResponse
-	28, // 82: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateStore:output_type -> cerbos.cloud.provision.v1.CreateStoreResponse
-	32, // 83: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadStore:output_type -> cerbos.cloud.provision.v1.ReadStoreResponse
-	34, // 84: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateStore:output_type -> cerbos.cloud.provision.v1.UpdateStoreResponse
-	36, // 85: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteStore:output_type -> cerbos.cloud.provision.v1.DeleteStoreResponse
-	68, // [68:86] is the sub-list for method output_type
-	50, // [50:68] is the sub-list for method input_type
-	50, // [50:50] is the sub-list for extension type_name
-	50, // [50:50] is the sub-list for extension extendee
-	0,  // [0:50] is the sub-list for field type_name
+	71,  // 0: cerbos.cloud.provision.v1.Resource.organization:type_name -> cerbos.cloud.provision.v1.Resource.Organization
+	72,  // 1: cerbos.cloud.provision.v1.Resource.workspace:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
+	73,  // 2: cerbos.cloud.provision.v1.Resource.playground:type_name -> cerbos.cloud.provision.v1.Resource.Playground
+	74,  // 3: cerbos.cloud.provision.v1.Resource.store:type_name -> cerbos.cloud.provision.v1.Resource.Store
+	75,  // 4: cerbos.cloud.provision.v1.Resource.deployment:type_name -> cerbos.cloud.provision.v1.Resource.Deployment
+	76,  // 5: cerbos.cloud.provision.v1.Resource.event_destination:type_name -> cerbos.cloud.provision.v1.Resource.EventDestination
+	77,  // 6: cerbos.cloud.provision.v1.Resource.event_subscription:type_name -> cerbos.cloud.provision.v1.Resource.EventSubscription
+	71,  // 7: cerbos.cloud.provision.v1.Organization.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Organization
+	72,  // 8: cerbos.cloud.provision.v1.Workspace.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
+	74,  // 9: cerbos.cloud.provision.v1.Store.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Store
+	7,   // 10: cerbos.cloud.provision.v1.Store.github_connection:type_name -> cerbos.cloud.provision.v1.StoreGitHubConnection
+	75,  // 11: cerbos.cloud.provision.v1.Deployment.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Deployment
+	81,  // 12: cerbos.cloud.provision.v1.Deployment.bundle_activated_at:type_name -> google.protobuf.Timestamp
+	9,   // 13: cerbos.cloud.provision.v1.Deployment.release_conditions:type_name -> cerbos.cloud.provision.v1.DeploymentReleaseCondition
+	0,   // 14: cerbos.cloud.provision.v1.DeploymentReleaseCondition.kind:type_name -> cerbos.cloud.provision.v1.DeploymentReleaseCondition.Kind
+	82,  // 15: cerbos.cloud.provision.v1.DeploymentReleaseCondition.configuration:type_name -> google.protobuf.Any
+	76,  // 16: cerbos.cloud.provision.v1.EventDestination.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.EventDestination
+	78,  // 17: cerbos.cloud.provision.v1.EventDestination.webhook:type_name -> cerbos.cloud.provision.v1.EventDestination.WebHook
+	77,  // 18: cerbos.cloud.provision.v1.EventSubscription.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.EventSubscription
+	2,   // 19: cerbos.cloud.provision.v1.EventSubscription.kind:type_name -> cerbos.cloud.provision.v1.EventSubscription.Kind
+	80,  // 20: cerbos.cloud.provision.v1.EventSubscription.filters:type_name -> cerbos.cloud.provision.v1.EventSubscription.Filter
+	4,   // 21: cerbos.cloud.provision.v1.ListOrganizationsResponse.organizations:type_name -> cerbos.cloud.provision.v1.Organization
+	71,  // 22: cerbos.cloud.provision.v1.ReadOrganizationRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Organization
+	4,   // 23: cerbos.cloud.provision.v1.ReadOrganizationResponse.organization:type_name -> cerbos.cloud.provision.v1.Organization
+	71,  // 24: cerbos.cloud.provision.v1.UpdateOrganizationRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Organization
+	4,   // 25: cerbos.cloud.provision.v1.UpdateOrganizationResponse.organization:type_name -> cerbos.cloud.provision.v1.Organization
+	71,  // 26: cerbos.cloud.provision.v1.ListWorkspacesRequest.organization:type_name -> cerbos.cloud.provision.v1.Resource.Organization
+	5,   // 27: cerbos.cloud.provision.v1.ListWorkspacesResponse.workspaces:type_name -> cerbos.cloud.provision.v1.Workspace
+	71,  // 28: cerbos.cloud.provision.v1.CreateWorkspaceRequest.organization:type_name -> cerbos.cloud.provision.v1.Resource.Organization
+	5,   // 29: cerbos.cloud.provision.v1.CreateWorkspaceResponse.workspace:type_name -> cerbos.cloud.provision.v1.Workspace
+	72,  // 30: cerbos.cloud.provision.v1.ReadWorkspaceRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
+	5,   // 31: cerbos.cloud.provision.v1.ReadWorkspaceResponse.workspace:type_name -> cerbos.cloud.provision.v1.Workspace
+	72,  // 32: cerbos.cloud.provision.v1.UpdateWorkspaceRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
+	5,   // 33: cerbos.cloud.provision.v1.UpdateWorkspaceResponse.workspace:type_name -> cerbos.cloud.provision.v1.Workspace
+	72,  // 34: cerbos.cloud.provision.v1.DeleteWorkspaceRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
+	72,  // 35: cerbos.cloud.provision.v1.ListStoresRequest.workspace:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
+	6,   // 36: cerbos.cloud.provision.v1.ListStoresResponse.stores:type_name -> cerbos.cloud.provision.v1.Store
+	72,  // 37: cerbos.cloud.provision.v1.CreateStoreRequest.workspace:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
+	6,   // 38: cerbos.cloud.provision.v1.CreateStoreResponse.store:type_name -> cerbos.cloud.provision.v1.Store
+	74,  // 39: cerbos.cloud.provision.v1.SetStoreGitConnectionRequest.store:type_name -> cerbos.cloud.provision.v1.Resource.Store
+	7,   // 40: cerbos.cloud.provision.v1.SetStoreGitConnectionRequest.github_connection:type_name -> cerbos.cloud.provision.v1.StoreGitHubConnection
+	74,  // 41: cerbos.cloud.provision.v1.ReadStoreRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Store
+	6,   // 42: cerbos.cloud.provision.v1.ReadStoreResponse.store:type_name -> cerbos.cloud.provision.v1.Store
+	74,  // 43: cerbos.cloud.provision.v1.UpdateStoreRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Store
+	6,   // 44: cerbos.cloud.provision.v1.UpdateStoreResponse.store:type_name -> cerbos.cloud.provision.v1.Store
+	74,  // 45: cerbos.cloud.provision.v1.DeleteStoreRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Store
+	72,  // 46: cerbos.cloud.provision.v1.ListDeploymentsRequest.workspace:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
+	8,   // 47: cerbos.cloud.provision.v1.ListDeploymentsResponse.deployments:type_name -> cerbos.cloud.provision.v1.Deployment
+	72,  // 48: cerbos.cloud.provision.v1.CreateDeploymentRequest.workspace:type_name -> cerbos.cloud.provision.v1.Resource.Workspace
+	9,   // 49: cerbos.cloud.provision.v1.CreateDeploymentRequest.release_conditions:type_name -> cerbos.cloud.provision.v1.DeploymentReleaseCondition
+	8,   // 50: cerbos.cloud.provision.v1.CreateDeploymentResponse.deployment:type_name -> cerbos.cloud.provision.v1.Deployment
+	75,  // 51: cerbos.cloud.provision.v1.ReadDeploymentRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Deployment
+	8,   // 52: cerbos.cloud.provision.v1.ReadDeploymentResponse.deployment:type_name -> cerbos.cloud.provision.v1.Deployment
+	75,  // 53: cerbos.cloud.provision.v1.UpdateDeploymentRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Deployment
+	9,   // 54: cerbos.cloud.provision.v1.UpdateDeploymentRequest.release_conditions:type_name -> cerbos.cloud.provision.v1.DeploymentReleaseCondition
+	8,   // 55: cerbos.cloud.provision.v1.UpdateDeploymentResponse.deployment:type_name -> cerbos.cloud.provision.v1.Deployment
+	75,  // 56: cerbos.cloud.provision.v1.DeleteDeploymentRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.Deployment
+	71,  // 57: cerbos.cloud.provision.v1.CreateEventDestinationRequest.organization:type_name -> cerbos.cloud.provision.v1.Resource.Organization
+	11,  // 58: cerbos.cloud.provision.v1.CreateEventDestinationRequest.event_destination:type_name -> cerbos.cloud.provision.v1.EventDestination
+	11,  // 59: cerbos.cloud.provision.v1.CreateEventDestinationResponse.event_destination:type_name -> cerbos.cloud.provision.v1.EventDestination
+	76,  // 60: cerbos.cloud.provision.v1.ReadEventDestinationRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.EventDestination
+	11,  // 61: cerbos.cloud.provision.v1.ReadEventDestinationResponse.event_destination:type_name -> cerbos.cloud.provision.v1.EventDestination
+	11,  // 62: cerbos.cloud.provision.v1.UpdateEventDestinationRequest.event_destination:type_name -> cerbos.cloud.provision.v1.EventDestination
+	11,  // 63: cerbos.cloud.provision.v1.UpdateEventDestinationResponse.event_destination:type_name -> cerbos.cloud.provision.v1.EventDestination
+	76,  // 64: cerbos.cloud.provision.v1.DeleteEventDestinationRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.EventDestination
+	71,  // 65: cerbos.cloud.provision.v1.ListEventDestinationsRequest.organization_id:type_name -> cerbos.cloud.provision.v1.Resource.Organization
+	11,  // 66: cerbos.cloud.provision.v1.ListEventDestinationsResponse.event_destinations:type_name -> cerbos.cloud.provision.v1.EventDestination
+	76,  // 67: cerbos.cloud.provision.v1.CreateEventSubscriptionRequest.event_destination:type_name -> cerbos.cloud.provision.v1.Resource.EventDestination
+	12,  // 68: cerbos.cloud.provision.v1.CreateEventSubscriptionRequest.event_subscription:type_name -> cerbos.cloud.provision.v1.EventSubscription
+	12,  // 69: cerbos.cloud.provision.v1.CreateEventSubscriptionResponse.event_subscription:type_name -> cerbos.cloud.provision.v1.EventSubscription
+	77,  // 70: cerbos.cloud.provision.v1.ReadEventSubscriptionRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.EventSubscription
+	12,  // 71: cerbos.cloud.provision.v1.ReadEventSubscriptionResponse.event_subscription:type_name -> cerbos.cloud.provision.v1.EventSubscription
+	12,  // 72: cerbos.cloud.provision.v1.UpdateEventSubscriptionRequest.event_subscription:type_name -> cerbos.cloud.provision.v1.EventSubscription
+	12,  // 73: cerbos.cloud.provision.v1.UpdateEventSubscriptionResponse.event_subscription:type_name -> cerbos.cloud.provision.v1.EventSubscription
+	77,  // 74: cerbos.cloud.provision.v1.DeleteEventSubscriptionRequest.resource_id:type_name -> cerbos.cloud.provision.v1.Resource.EventSubscription
+	76,  // 75: cerbos.cloud.provision.v1.ListEventSubscriptionsRequest.event_destination_id:type_name -> cerbos.cloud.provision.v1.Resource.EventDestination
+	12,  // 76: cerbos.cloud.provision.v1.ListEventSubscriptionsResponse.event_subscriptions:type_name -> cerbos.cloud.provision.v1.EventSubscription
+	1,   // 77: cerbos.cloud.provision.v1.EventDestination.WebHook.payload_format:type_name -> cerbos.cloud.provision.v1.EventDestination.WebHook.PayloadFormat
+	79,  // 78: cerbos.cloud.provision.v1.EventDestination.WebHook.headers:type_name -> cerbos.cloud.provision.v1.EventDestination.WebHook.HeadersEntry
+	13,  // 79: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListOrganizations:input_type -> cerbos.cloud.provision.v1.ListOrganizationsRequest
+	15,  // 80: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadOrganization:input_type -> cerbos.cloud.provision.v1.ReadOrganizationRequest
+	17,  // 81: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateOrganization:input_type -> cerbos.cloud.provision.v1.UpdateOrganizationRequest
+	19,  // 82: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListWorkspaces:input_type -> cerbos.cloud.provision.v1.ListWorkspacesRequest
+	21,  // 83: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateWorkspace:input_type -> cerbos.cloud.provision.v1.CreateWorkspaceRequest
+	23,  // 84: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadWorkspace:input_type -> cerbos.cloud.provision.v1.ReadWorkspaceRequest
+	25,  // 85: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateWorkspace:input_type -> cerbos.cloud.provision.v1.UpdateWorkspaceRequest
+	27,  // 86: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteWorkspace:input_type -> cerbos.cloud.provision.v1.DeleteWorkspaceRequest
+	41,  // 87: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListDeployments:input_type -> cerbos.cloud.provision.v1.ListDeploymentsRequest
+	43,  // 88: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateDeployment:input_type -> cerbos.cloud.provision.v1.CreateDeploymentRequest
+	45,  // 89: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadDeployment:input_type -> cerbos.cloud.provision.v1.ReadDeploymentRequest
+	47,  // 90: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateDeployment:input_type -> cerbos.cloud.provision.v1.UpdateDeploymentRequest
+	49,  // 91: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteDeployment:input_type -> cerbos.cloud.provision.v1.DeleteDeploymentRequest
+	29,  // 92: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListStores:input_type -> cerbos.cloud.provision.v1.ListStoresRequest
+	31,  // 93: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateStore:input_type -> cerbos.cloud.provision.v1.CreateStoreRequest
+	35,  // 94: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadStore:input_type -> cerbos.cloud.provision.v1.ReadStoreRequest
+	37,  // 95: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateStore:input_type -> cerbos.cloud.provision.v1.UpdateStoreRequest
+	39,  // 96: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteStore:input_type -> cerbos.cloud.provision.v1.DeleteStoreRequest
+	59,  // 97: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListEventDestinations:input_type -> cerbos.cloud.provision.v1.ListEventDestinationsRequest
+	51,  // 98: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateEventDestination:input_type -> cerbos.cloud.provision.v1.CreateEventDestinationRequest
+	53,  // 99: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadEventDestination:input_type -> cerbos.cloud.provision.v1.ReadEventDestinationRequest
+	55,  // 100: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateEventDestination:input_type -> cerbos.cloud.provision.v1.UpdateEventDestinationRequest
+	57,  // 101: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteEventDestination:input_type -> cerbos.cloud.provision.v1.DeleteEventDestinationRequest
+	69,  // 102: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListEventSubscriptions:input_type -> cerbos.cloud.provision.v1.ListEventSubscriptionsRequest
+	61,  // 103: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateEventSubscription:input_type -> cerbos.cloud.provision.v1.CreateEventSubscriptionRequest
+	63,  // 104: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadEventSubscription:input_type -> cerbos.cloud.provision.v1.ReadEventSubscriptionRequest
+	65,  // 105: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateEventSubscription:input_type -> cerbos.cloud.provision.v1.UpdateEventSubscriptionRequest
+	67,  // 106: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteEventSubscription:input_type -> cerbos.cloud.provision.v1.DeleteEventSubscriptionRequest
+	14,  // 107: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListOrganizations:output_type -> cerbos.cloud.provision.v1.ListOrganizationsResponse
+	16,  // 108: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadOrganization:output_type -> cerbos.cloud.provision.v1.ReadOrganizationResponse
+	18,  // 109: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateOrganization:output_type -> cerbos.cloud.provision.v1.UpdateOrganizationResponse
+	20,  // 110: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListWorkspaces:output_type -> cerbos.cloud.provision.v1.ListWorkspacesResponse
+	22,  // 111: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateWorkspace:output_type -> cerbos.cloud.provision.v1.CreateWorkspaceResponse
+	24,  // 112: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadWorkspace:output_type -> cerbos.cloud.provision.v1.ReadWorkspaceResponse
+	26,  // 113: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateWorkspace:output_type -> cerbos.cloud.provision.v1.UpdateWorkspaceResponse
+	28,  // 114: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteWorkspace:output_type -> cerbos.cloud.provision.v1.DeleteWorkspaceResponse
+	42,  // 115: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListDeployments:output_type -> cerbos.cloud.provision.v1.ListDeploymentsResponse
+	44,  // 116: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateDeployment:output_type -> cerbos.cloud.provision.v1.CreateDeploymentResponse
+	46,  // 117: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadDeployment:output_type -> cerbos.cloud.provision.v1.ReadDeploymentResponse
+	48,  // 118: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateDeployment:output_type -> cerbos.cloud.provision.v1.UpdateDeploymentResponse
+	50,  // 119: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteDeployment:output_type -> cerbos.cloud.provision.v1.DeleteDeploymentResponse
+	30,  // 120: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListStores:output_type -> cerbos.cloud.provision.v1.ListStoresResponse
+	32,  // 121: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateStore:output_type -> cerbos.cloud.provision.v1.CreateStoreResponse
+	36,  // 122: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadStore:output_type -> cerbos.cloud.provision.v1.ReadStoreResponse
+	38,  // 123: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateStore:output_type -> cerbos.cloud.provision.v1.UpdateStoreResponse
+	40,  // 124: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteStore:output_type -> cerbos.cloud.provision.v1.DeleteStoreResponse
+	60,  // 125: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListEventDestinations:output_type -> cerbos.cloud.provision.v1.ListEventDestinationsResponse
+	52,  // 126: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateEventDestination:output_type -> cerbos.cloud.provision.v1.CreateEventDestinationResponse
+	54,  // 127: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadEventDestination:output_type -> cerbos.cloud.provision.v1.ReadEventDestinationResponse
+	56,  // 128: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateEventDestination:output_type -> cerbos.cloud.provision.v1.UpdateEventDestinationResponse
+	58,  // 129: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteEventDestination:output_type -> cerbos.cloud.provision.v1.DeleteEventDestinationResponse
+	70,  // 130: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ListEventSubscriptions:output_type -> cerbos.cloud.provision.v1.ListEventSubscriptionsResponse
+	62,  // 131: cerbos.cloud.provision.v1.CerbosHubProvisioningService.CreateEventSubscription:output_type -> cerbos.cloud.provision.v1.CreateEventSubscriptionResponse
+	64,  // 132: cerbos.cloud.provision.v1.CerbosHubProvisioningService.ReadEventSubscription:output_type -> cerbos.cloud.provision.v1.ReadEventSubscriptionResponse
+	66,  // 133: cerbos.cloud.provision.v1.CerbosHubProvisioningService.UpdateEventSubscription:output_type -> cerbos.cloud.provision.v1.UpdateEventSubscriptionResponse
+	68,  // 134: cerbos.cloud.provision.v1.CerbosHubProvisioningService.DeleteEventSubscription:output_type -> cerbos.cloud.provision.v1.DeleteEventSubscriptionResponse
+	107, // [107:135] is the sub-list for method output_type
+	79,  // [79:107] is the sub-list for method input_type
+	79,  // [79:79] is the sub-list for extension type_name
+	79,  // [79:79] is the sub-list for extension extendee
+	0,   // [0:79] is the sub-list for field type_name
 }
 
 func init() { file_cerbos_cloud_provision_v1_provision_proto_init() }
@@ -3105,22 +4697,31 @@ func file_cerbos_cloud_provision_v1_provision_proto_init() {
 		(*Resource_Playground_)(nil),
 		(*Resource_Store_)(nil),
 		(*Resource_Deployment_)(nil),
+		(*Resource_EventDestination_)(nil),
+		(*Resource_EventSubscription_)(nil),
 	}
 	file_cerbos_cloud_provision_v1_provision_proto_msgTypes[3].OneofWrappers = []any{}
 	file_cerbos_cloud_provision_v1_provision_proto_msgTypes[4].OneofWrappers = []any{
 		(*StoreGitHubConnection_Branch)(nil),
 		(*StoreGitHubConnection_Tag)(nil),
 	}
-	file_cerbos_cloud_provision_v1_provision_proto_msgTypes[28].OneofWrappers = []any{
+	file_cerbos_cloud_provision_v1_provision_proto_msgTypes[8].OneofWrappers = []any{
+		(*EventDestination_Webhook)(nil),
+	}
+	file_cerbos_cloud_provision_v1_provision_proto_msgTypes[30].OneofWrappers = []any{
 		(*SetStoreGitConnectionRequest_GithubConnection)(nil),
+	}
+	file_cerbos_cloud_provision_v1_provision_proto_msgTypes[77].OneofWrappers = []any{
+		(*EventSubscription_Filter_WorkspaceId)(nil),
+		(*EventSubscription_Filter_DeploymentId)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cerbos_cloud_provision_v1_provision_proto_rawDesc), len(file_cerbos_cloud_provision_v1_provision_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   51,
+			NumEnums:      3,
+			NumMessages:   78,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
